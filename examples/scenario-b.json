@@ -1,0 +1,58 @@
+{
+  "note": "Scenario B: home 30 minutes late. Expected: valid; rest and review shift, 10 min spare before 17:00. Only unstarted work moved.",
+  "tasks": [
+    {
+      "id": "pick-photos",
+      "title": "Pick three portfolio pieces",
+      "owner": "human",
+      "start": "13:00",
+      "end": "13:15",
+      "status": "done"
+    },
+    {
+      "id": "outing",
+      "title": "Out (fixed)",
+      "owner": "fixed",
+      "start": "13:30",
+      "end": "16:00",
+      "status": "done"
+    },
+    {
+      "id": "ai-captions",
+      "title": "Draft captions",
+      "owner": "ai",
+      "start": "13:30",
+      "end": "14:15",
+      "depends_on": [
+        "pick-photos"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "ai-workshop-faq",
+      "title": "Workshop FAQ draft",
+      "owner": "ai",
+      "start": "14:15",
+      "end": "14:40",
+      "status": "done"
+    },
+    {
+      "id": "rest",
+      "title": "Home at 16:00, rest 30 minutes",
+      "owner": "rest",
+      "start": "16:00",
+      "end": "16:30"
+    },
+    {
+      "id": "review-captions",
+      "title": "Pick final captions",
+      "owner": "human",
+      "start": "16:30",
+      "end": "16:50",
+      "depends_on": [
+        "ai-captions"
+      ],
+      "deadline": "17:00"
+    }
+  ]
+}

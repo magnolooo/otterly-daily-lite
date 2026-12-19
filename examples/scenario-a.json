@@ -1,0 +1,55 @@
+{
+  "note": "Scenario A: one afternoon plan. Expected: valid; human added 35 min, AI planned 70 min.",
+  "tasks": [
+    {
+      "id": "pick-photos",
+      "title": "Pick three portfolio pieces; hand over three IDs and one requirement",
+      "owner": "human",
+      "start": "13:00",
+      "end": "13:15",
+      "status": "planned"
+    },
+    {
+      "id": "outing",
+      "title": "Out (fixed); no review work",
+      "owner": "fixed",
+      "start": "13:30",
+      "end": "15:30"
+    },
+    {
+      "id": "ai-captions",
+      "title": "Draft long/short captions for each piece; flag anything unverified",
+      "owner": "ai",
+      "start": "13:30",
+      "end": "14:15",
+      "depends_on": [
+        "pick-photos"
+      ]
+    },
+    {
+      "id": "ai-workshop-faq",
+      "title": "Group workshop signup questions; one-page FAQ draft",
+      "owner": "ai",
+      "start": "14:15",
+      "end": "14:40"
+    },
+    {
+      "id": "rest",
+      "title": "Home, rest; keep this block empty",
+      "owner": "rest",
+      "start": "15:30",
+      "end": "16:00"
+    },
+    {
+      "id": "review-captions",
+      "title": "Check captions against the actual drafts; pick a version or note edits",
+      "owner": "human",
+      "start": "16:00",
+      "end": "16:20",
+      "depends_on": [
+        "ai-captions"
+      ],
+      "deadline": "17:00"
+    }
+  ]
+}

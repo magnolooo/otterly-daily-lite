@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>波可的日程 · Otterly Daily Lite</title>
+<meta name="description" content="把你和 AI 的一天排在同一张表上。60 秒零安装演示：双线日程保护休息，排不下的事明确标出。">
+<style>
+:root{--ink:#512f46;--pink:#ffabc1;--pink2:#ff719b;--paper:#fffdf5;--dim:#826779;--red:#b0365b;--frame:2.5px solid var(--ink);--mono:"SF Mono",Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background-color:#fff7ed;background-image:linear-gradient(90deg,#efbaac30 1px,transparent 1px),linear-gradient(#efbaac30 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:ui-rounded,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.45}
+h1,h2,h3,p{margin:0}button,a,input,textarea,select{font:inherit;color:inherit}a{color:inherit;text-decoration:none}button{cursor:pointer;border:0;padding:0;background:transparent;font-weight:650}button:disabled{opacity:.35;cursor:default}a:hover,button:not(:disabled):hover{color:var(--red)}:focus-visible{outline:3px solid #26867d;outline-offset:3px}svg.pixel{height:100%;width:100%;display:block} [hidden]{display:none!important}
+main{width:min(1112px,93%);margin:auto;padding:26px 0 20px}
+header,nav,.brand,.clock,.device-top,.actions,.device-bottom,.agenda-head,.week-buttons,.library-head,.library h2,footer,footer>div,#extra,.task,.project-top,.links,.tabs,.date-sub,.formbar{display:flex;align-items:center}
+header,.agenda-head,.device-top,.device-bottom,.library-head,footer,.project-top,.date-sub,.formbar{justify-content:space-between}
+header{position:relative;margin-bottom:28px}.brand{gap:12px}.brand-mark{width:33px;height:32px;filter:drop-shadow(0 3px 0 #f6aeae)}h1{font-size:24px;font-weight:850;letter-spacing:.5px}
+nav{position:absolute;left:50%;transform:translateX(-50%);background:var(--paper);border:2px solid var(--ink);border-radius:30px;padding:4px;box-shadow:0 3px var(--ink)}
+nav button{border-radius:30px;padding:8px 25px;font-size:14px;white-space:nowrap}nav button[aria-pressed=true]{background:#ffb3c7;box-shadow:inset 0 -3px #f88ba9}nav button:hover{background:#fff1ef}
+.clock{gap:10px;font-weight:650;font-size:13px}.clock:before{content:"";width:8px;height:8px;background:#80d7ba;border:1.5px solid var(--ink);border-radius:100%}.clock time{font:800 20px var(--mono);letter-spacing:-.6px}
+.board{display:grid;grid-template-columns:32% 1fr;gap:24px;align-items:start}
+.console,.agenda,.project,dialog{border:var(--frame);box-shadow:0 5px 0 var(--ink);position:relative}
+.console{border-radius:38px;padding:15px 22px 17px;background:var(--pink);box-shadow:inset 0 6px 0 #ffd9e0,inset 0 -9px 0 #e67b9a,0 5px 0 var(--ink)}
+.device-top{padding:3px 7px 13px}.device-top b{font:900 16px var(--mono);letter-spacing:3px;text-shadow:0 2px #ffe0df}#affection{display:flex;gap:5px;height:17px}#affection svg{width:19px}
+.screen{--hill:#93d9b3;--bush:#65c39d;--land:#a1dfa7;position:relative;overflow:hidden;border:4px solid var(--ink);border-radius:21px;height:207px;background:repeating-linear-gradient(0deg,#8bd6c327 0 2px,transparent 2px 6px),#c3f3e0;box-shadow:0 -3px #ca6987,0 4px #ffd9df,inset 0 6px #80c7ba}
+.nap .screen{--hill:#aba0db;--bush:#908acb;--land:#beb3e8;background-color:#dfdafa;box-shadow:0 -3px #ca6987,0 4px #ffd9df,inset 0 6px #9e90d0}
+.scene{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+#pet{position:absolute;left:50%;transform:translateX(-50%);width:216px;height:173px;top:0;overflow:hidden}
+#pet img{width:100%;position:absolute;top:-17px;left:0;pointer-events:none}
+#reaction{position:absolute;width:32px;height:32px;right:12%;top:10%;pointer-events:none}
+.talk{position:relative;margin:16px 0 12px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:16px;background:var(--paper);font-size:14px;font-weight:650;text-align:center;padding:5px 9px;line-height:1.45;min-height:55px}
+.talk:before{content:"";position:absolute;top:-7px;left:calc(50% - 6px);width:11px;height:11px;border:2px solid var(--ink);border-width:2px 0 0 2px;transform:rotate(45deg);background:var(--paper)}
+.actions{gap:18px}.actions button{display:grid;place-items:center;padding:8px;width:43px;height:40px;background:#ff7398;box-shadow:inset 0 4px #ffffff85,0 4px var(--ink);border:2.5px solid var(--ink);border-radius:50%}
+.actions button:nth-child(2){background:#ffe486}.actions button:nth-child(3){background:#9de8cf}.actions button:active,.project:active{transform:translateY(3px);box-shadow:0 1px var(--ink)}.device-bottom{padding:0 5px 6px}.screw{width:13px;height:13px;border-radius:50%;border:2px solid #ac506a;margin:0 8px;background:linear-gradient(135deg,transparent 40%,#ac506a 41% 58%,transparent 59%)}
+.grille{width:29px;height:19px;background:repeating-linear-gradient(90deg,#ad506e 0 4px,transparent 4px 9px);transform:skew(-15deg);border-radius:3px}
+.agenda{border-radius:26px;padding:20px 26px 16px;background:var(--paper);min-width:0;align-self:stretch}
+h2{font-size:22px;font-weight:800;letter-spacing:.3px}.agenda-head h2{font-size:25px}.agenda-head h2 span{font-size:15px;color:var(--dim);margin-left:12px}.week-buttons{gap:7px}.week-buttons button{border-radius:10px;border:1.6px solid var(--ink);background:#fffaf4;min-height:32px;min-width:32px;font-size:14px;padding:2px 12px;box-shadow:0 2px var(--ink)}.week-buttons .arrow{font:700 23px/1 sans-serif;padding:0 6px 2px}.week-buttons button:not(:disabled):hover,#today{background:#ffe1e8}
+#week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:17px 0 14px;background:#fcf2e9;padding:5px;border-radius:18px}
+#week button{display:flex;position:relative;padding:6px 0 5px;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:#856575;border-radius:14px;border:2px solid transparent}
+#week button:hover{background:#fffaf0}#week button[aria-selected=true]{background:#ffb5c8;border-color:var(--ink);box-shadow:0 2px var(--ink);color:var(--ink)}
+#week strong{color:var(--ink);font:800 21px var(--mono)}
+#week .current strong{color:var(--red)}
+.dots{height:5px;display:flex;gap:3px}.dots i{width:5px;height:5px;border-radius:50%;background:var(--tone)}.pink{--tone:#ec668f;--tint:#ffe0e7}.green{--tone:#339680;--tint:#d8f3ea}.purple{--tone:#9075bb;--tint:#e9ddff}.yellow{--tone:#ce8632;--tint:#fff0c0}
+.date-sub{font-size:14px;font-weight:750;margin:12px 1px 6px}.date-sub small,.tomorrow{font-size:12px;color:var(--dim);font-weight:550}.tomorrow{margin:10px 3px 2px;display:block}.tomorrow:hover{text-decoration:underline}
+.task{position:relative;gap:13px;min-height:53px;padding:9px 9px;border-bottom:1px dashed #dac5bc;font-size:14px}
+.task:last-child{border-bottom:0}.task.hot{background:#ffe6eb;border-radius:13px;border-color:transparent}.task strong{flex:1;font-size:15px;font-weight:650;overflow-wrap:anywhere;line-height:1.35}.task time{font:650 13px var(--mono);white-space:nowrap}.task .tag{font-size:11px;background:var(--tint);padding:3px 9px;border-radius:7px;white-space:nowrap;font-weight:650}.task input,.review-check input{appearance:none;border:1.8px solid var(--ink);border-radius:6px;width:19px;height:19px;flex-shrink:0;cursor:pointer;background:var(--paper);margin:0;display:grid;place-items:center}
+input:checked:before{content:"";width:9px;height:5px;border:solid var(--ink);border-width:0 0 2.4px 2.4px;transform:rotate(-45deg);margin-top:-3px}.task input:checked,.review-check input:checked{background:#9de8cf}.task.done strong{text-decoration:line-through;color:var(--dim)}
+.task a,.task button{font-weight:650;color:var(--red);font-size:13px;white-space:nowrap}.task a:hover,.task button:hover{text-decoration:underline}.freetime{font-size:14px;color:var(--dim);line-height:1.7;padding:17px 4px}
+.library{margin-top:30px}.library-head{margin:0 1px 13px}.library h2{gap:10px;font-size:21px}.library h2 span{width:27px;height:27px}
+#expand,#add{font-size:14px}.project-grid{display:grid;gap:17px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.mint{--tint:#c8efe3;--shade:#89ceba}.peach{--tint:#ffd4d9;--shade:#f4a8b2}.butter{--tint:#ffedb4;--shade:#ecc576}.lilac{--tint:#e6ddff;--shade:#c1a9e2}
+.project{padding:15px 17px 17px;display:flex;align-items:flex-start;flex-direction:column;gap:4px;background:var(--tint);border-radius:19px;text-align:left;box-shadow:inset 0 4px #ffffff88,inset 0 -5px var(--shade),0 4px var(--ink);transition:transform .12s;min-width:0}
+.project:not(:disabled):hover{color:var(--ink);transform:translateY(-3px)}.project-top{width:100%;margin-bottom:5px}.project-top svg{height:42px;width:42px}
+.launch{font-size:18px;background:var(--paper);width:30px;height:30px;display:grid;place-items:center;border:1.8px solid var(--ink);border-radius:50%;box-shadow:0 2px var(--ink)}
+.project b{font-size:17px;overflow-wrap:anywhere}.project small{font-size:13px;color:#68485c;font-weight:500;overflow-wrap:anywhere}.project .detail{border-top:1px dashed #74505980;padding-top:10px;line-height:1.6;margin-top:6px;flex:1}.library.full{margin-top:48px}.library.full .project{min-height:225px}
+footer{margin-top:24px;font-size:12px;color:#856576}footer>div{gap:15px}footer button{font-size:21px}#extra{gap:14px;margin:25px 0;font-size:13px}#extra p{color:var(--dim)}
+#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff7e5;padding:10px 18px;border-radius:14px;z-index:10;font-size:14px}#notice:empty{display:none}
+dialog{color:var(--ink);background:var(--paper);width:min(600px,94vw);max-height:89vh;padding:0;border-radius:26px}
+dialog::backdrop{background:#37202f66;backdrop-filter:blur(4px)}.dialog-header{background:var(--tint,#ffd4e1);padding:24px 56px 20px 24px;border-bottom:2px solid var(--ink)}.dialog-header p{font-size:14px;margin-top:7px;line-height:1.55}.close{position:absolute;top:18px;right:18px;font-size:24px;line-height:1;border-radius:50%;border:2px solid var(--ink);background:var(--paper);width:32px;height:32px}
+.inner{padding:20px 24px}.inner h3,.inner label.note{display:block;font-size:15px;margin:18px 0 9px;font-weight:800}
+.links,.tabs{gap:9px;flex-wrap:wrap}.links a,.tabs button,.inner button.primary,#add{font-size:14px;border:1.7px solid var(--ink);border-radius:12px;padding:8px 13px;box-shadow:0 2px var(--ink);background:#fffaf1;cursor:pointer}.links a:first-child,.tabs button.active,.inner button.primary{background:#ffbfd1}
+video{display:block;background:#301e2a;width:100%;max-height:37vh;margin:14px auto 18px;border-radius:15px}.review-check{display:flex;gap:11px;align-items:center;padding:7px 0;font-size:14px;cursor:pointer}.note small,.inner small{font-size:12px;font-weight:500;color:var(--dim)}
+textarea,input[type=text]{border:1.5px solid #a78b94;background:white;padding:11px;border-radius:11px;resize:vertical;width:100%;display:block}.formbar{gap:14px;margin-top:22px}
+@media(max-width:970px){.board{grid-template-columns:295px 1fr;gap:16px}.agenda{padding:18px 14px}.console{padding-inline:15px}.task{gap:8px}.task .tag{display:none}.project-grid{gap:12px}.project{padding:13px}.clock span{display:none}}
+@media(max-width:800px){main{width:min(94%,620px);padding-top:18px}header{flex-wrap:wrap;gap:16px;margin-bottom:20px}nav{position:static;transform:none;order:3;flex:1 0 100%;justify-content:center}nav button{flex:1}.board{grid-template-columns:1fr}.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.console{display:grid;grid-template-columns:45% 1fr;padding:12px 16px 20px;gap:10px 16px;border-radius:26px}.device-top{grid-column:1/-1;padding:2px 5px 0}.screen{height:152px;grid-row:2/4}.talk{margin:0;align-self:end;padding:6px}.talk:before{display:none}.screw,.grille{display:none}.device-bottom{justify-content:center}.actions{gap:12px}#pet{transform:translateX(-50%) scale(.76);transform-origin:top}.agenda{border-radius:22px}.clock span{display:block}footer{gap:10px;flex-wrap:wrap}}
+@media(max-width:480px){h1{font-size:19px}.brand-mark{width:26px;height:25px}.clock{gap:6px}.clock span{display:none}.clock time{font-size:17px}.console{padding-inline:10px;gap:10px}.device-bottom{padding-inline:0}.talk{font-size:13px}.agenda-head h2{font-size:20px}.agenda-head h2 span{font-size:13px;margin-left:6px}#week{gap:2px;padding:2px}#week strong{font-size:17px}.task{display:grid;grid-template-columns:20px 1fr auto;gap:4px 9px;padding:10px 6px}.task input{grid-row:1/3}.task time{font-size:12px;grid-column:2}.task strong{font-size:14px;grid-column:2}.task a,.task button{grid-row:1/3;grid-column:3}.actions{gap:8px}.actions button{width:36px;height:34px;padding:6px}.week-buttons{gap:5px}.week-buttons button{min-width:29px;padding-inline:8px}.project small{font-size:12px}.project b{font-size:15px}.project-top svg{width:36px;height:36px}.library-head h2{font-size:18px}#extra{flex-wrap:wrap}}
+#pet{top:7px}
+#reaction.between{width:22px;height:22px;top:19px;right:calc(50% - 11px)}
+#speech,.dialog-header,.review-check{overflow-wrap:anywhere}
+.work-note{display:block;color:#326657;font-size:12px;margin:0 0 8px}
+.work{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:10px;align-items:baseline;border-radius:12px;background:#e9f8f1;border-left:4px solid #7fc9af;margin:5px 0;padding:10px 9px;font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+.work.sho{background:#f3efff;border-left-color:#aa91ee}.work.sho b{color:#63468c}
+.work time{font:650 12px var(--mono);white-space:nowrap;text-align:right}
+.work b{display:block;color:#235f52;font-size:14px}
+.work small{display:block;color:#67596a;font-size:12px;margin-top:3px}
+.work a{font-weight:700;color:var(--red);white-space:nowrap}
+.work a:hover{text-decoration:underline}
+.work span{white-space:nowrap;background:#e5dffc;border-radius:7px;font-size:11px;font-weight:650;padding:3px 8px}
+.work [data-state=已完成]{background:#afebd2}
+.work [data-state=待确认]{background:#ffebac}
+.work [data-state=已跳过]{background:#e4e6e9}
+@media(max-width:530px){
+
+ .work{grid-template-columns:minmax(0,1fr) auto;gap:2px 6px}
+ .work.sho{background:#f3efff;border-left-color:#aa91ee}.work.sho b{color:#63468c}
+.work time{text-align:left}
+ .work div:nth-child(2){grid-column:1/-1}
+ .work span{grid-area:1/2}
+}
+@media(max-width:800px){#pet{top:2px}#reaction.between{width:16px;height:16px;top:12px;right:calc(50% - 8px)}}
+
+/* 首单时间线沿用当天清单和笔记。 */
+.ep-jump,.ep-title{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ep-jump{width:100%;background:#fff2c9;text-align:left;border-radius:10px;padding:8px 12px;font-size:13px;margin:5px 0 8px}
+.ep-jump b,.ep-row b{white-space:nowrap;color:#963458}
+.ep-jump span{font-size:12px;text-align:right;font-weight:500}
+.ep-preview{margin-top:5px;border-top:1px dashed #ab827a;padding-top:6px}
+.ep,.ep-archive,.ep-back{font-size:14px;line-height:1.55}
+.ep-top{background:#ffeddc;border-radius:12px;padding:11px 13px}
+.ep-title h3{margin:13px 0 5px}.ep-title button,.ep-back,.ep a{color:var(--red);font-size:13px}
+.ep-row{display:grid;grid-template-columns:87px 1fr auto;align-items:center;width:100%;gap:8px;padding:11px 6px;border-bottom:1px dashed #decbbf;text-align:left}
+.ep-row time,.ep-row b,.ep small{font-size:12px}
+.ep-row time{font-variant-numeric:tabular-nums}
+.ep-row small{font-weight:450;display:block;line-height:1.5;margin-top:2px;color:#785968}
+.ep-next{background:#def4e6;border-radius:10px;margin-top:9px;border-bottom:0}
+.ep-row:hover{background:#ffebf1;border-radius:10px}
+.ep details,.ep-archive{margin-top:10px;border-radius:12px;border:1px solid #dfc9c1;background:#fffaf1;padding:10px 13px}
+.ep summary,.ep-archive summary{cursor:pointer;font-weight:700}
+.ep p,.ep-archive .links{margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:520px){.ep-row{grid-template-columns:74px 1fr;padding:10px 4px;gap:3px 6px}.ep-row b{grid-column:1}.ep-row span{grid-column:2;grid-row:1 / 3}.ep-title button{max-width:90px}.ep-title h3{font-size:14px}.ep-row small{font-size:11px}.ep-jump span{max-width:64%}}
+
+/* ---- Lite demo additions, in the original UI language ---- */
+header{margin-bottom:14px}
+.clock .lang{display:flex;gap:5px;margin-left:4px}
+.clock .lang button{border:1.6px solid var(--ink);background:var(--paper);border-radius:20px;padding:2px 11px;font-size:12.5px;box-shadow:0 2px var(--ink)}
+.clock .lang button[aria-pressed=true]{background:#ffb3c7}
+.demo-intro{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin:2px 2px 20px}
+.demo-intro .tagline{font-size:clamp(19px,2.6vw,25px);font-weight:850;color:var(--red);margin:0}
+.demo-intro .sub{color:var(--dim);font-size:13.5px;margin:0;max-width:52em}
+#reaction svg{width:100%;height:100%}
+#reaction.pop{animation:pop .9s ease-out}
+@keyframes pop{0%{transform:translateY(6px) scale(.6);opacity:0}35%{opacity:1}100%{transform:translateY(-14px) scale(1.15);opacity:0}}
+.task strong small{display:block;font-weight:500;color:#67596a;font-size:12.5px;margin-top:2px}
+.task .tags{display:flex;gap:6px;flex-shrink:0}
+.task.hot .tag{background:var(--red);color:#fff}
+.controls{margin-top:16px;border-top:1px dashed #dac5bc;padding-top:15px}
+.controls .ct{font-size:15.5px;font-weight:800}
+.controls .cs{color:var(--dim);font-size:13px;margin:4px 0 13px;line-height:1.6}
+.preset-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.preset-row .lab{font-weight:750;font-size:13.5px}
+.preset{border:1.7px solid var(--ink);background:#fffaf1;border-radius:20px;padding:5px 17px;font:700 13.5px var(--mono);box-shadow:0 2px var(--ink)}
+.preset[aria-pressed=true]{background:#ffb3c7}
+.sliders{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.ctl label{display:block;font-weight:750;font-size:13px;margin-bottom:2px}
+.ctl .value{color:var(--red);font-family:var(--mono);font-size:12.5px}
+.ctl input[type=range]{width:100%;accent-color:#f06292;height:26px;margin:0}
+.ctl input[type=time]{width:100%;border:1.5px solid #a78b94;background:white;padding:6px 10px;border-radius:11px;font:700 13.5px var(--mono)}
+.alert{border-radius:12px;padding:10px 14px;margin-top:13px;font-weight:700;font-size:13.5px;line-height:1.55}
+.alert.ok{background:#d8f3ea;color:#235f52}
+.alert.over{background:#ffe6eb;color:var(--red);border:1.7px solid var(--red)}
+.handoffs{margin:12px 0 0;padding:0;list-style:none}
+.handoffs li{padding:4px 0 4px 27px;position:relative;font-size:13.5px;color:#5d4152}
+.handoffs li:before{content:"";position:absolute;left:2px;top:8px;width:14px;height:14px;border:1.8px solid var(--ink);border-radius:5px;background:var(--paper)}
+.demo-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px;align-items:center}
+.demo-actions .btn{font-size:14px;border:1.7px solid var(--ink);border-radius:20px;padding:8px 19px;box-shadow:0 2px var(--ink);background:#ffbfd1}
+.demo-actions .btn.secondary{background:#fffaf1}
+.demo-actions .btn:active{transform:translateY(2px);box-shadow:none}
+.copied{color:#235f52;font-weight:800;font-size:13.5px}
+.fullcard{margin-top:30px;border:var(--frame);box-shadow:0 5px 0 var(--ink);border-radius:26px;background:var(--paper);padding:22px 26px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.fullcard h2{font-size:20px;margin-bottom:6px}
+.fullcard p{color:#5d4152;font-size:14px;line-height:1.65}
+.fullcard .limits{color:var(--dim);font-size:12.5px;margin:11px 0 0;padding-left:18px;line-height:1.7}
+.fullcard .soon{display:inline-block;margin-top:15px;border:1.7px dashed #c99aab;border-radius:20px;padding:8px 19px;font-weight:750;font-size:14px;color:var(--dim);background:#fffaf1}
+.fullcard .price{font-size:32px;font-weight:850;text-align:right;white-space:nowrap}
+.fullcard .price small{display:block;font-size:12.5px;font-weight:650;color:var(--dim)}
+.fullcard .poko{width:118px;display:block;margin:0 auto 8px}
+footer .demo-note{font-size:12.5px}
+#reviewTitle>span:last-child{width:auto;height:auto}
+#affection svg{width:19px;height:17px;flex-shrink:0}
+.brand-mark svg{width:33px;height:32px}
+@media(max-width:800px){.demo-intro{margin-bottom:16px}.sliders{grid-template-columns:1fr 1fr}.fullcard{grid-template-columns:1fr}.fullcard .price{text-align:left}.fullcard .poko{margin:0 0 8px}}
+@media(max-width:480px){.sliders{grid-template-columns:1fr}.clock .lang button{padding:2px 9px}.task .tags{display:none}.task.hot .tags{display:flex}.fullcard{padding:18px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><span class="brand-mark" id="brandMark"></span><h1 data-i18n="brand">波可的日程</h1></div>
+    <nav aria-label="主导航"><button id="navHome" aria-pressed="true" data-i18n="tabSchedule">我的日程</button><button id="navReviews" aria-pressed="false" data-i18n="tabReview">项目评审</button></nav>
+    <div class="clock"><span data-i18n="localTime">本地时间</span><time id="clock">--:--</time>
+      <div class="lang" role="group" aria-label="Language">
+        <button id="lang-zh" aria-pressed="true">中文</button>
+        <button id="lang-en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="demo-intro">
+    <p class="tagline" data-i18n="tagline">你的 AI，也该有一张日程表。</p>
+    <p class="sub" data-i18n="sub">把你和 AI 的一天排在同一张表上。休息被保护，交接写清楚，排不下的事明确标出来——绝不偷偷硬塞。拖动下面的到家时间，看波可怎么重排。</p>
+  </div>
+
+  <div class="board" id="board">
+    <aside class="console" id="console" aria-label="电子宠物波可">
+      <div class="device-top"><b>POKO</b><div id="affection" aria-label="今天收集的爱心"></div></div>
+      <div class="screen">
+        <svg class="scene" viewBox="0 0 300 190" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">
+          <defs>
+            <g id="cloud"><path d="M0 18h6v-6h8V6h8V0h16v5h8v8h10v5h6v6H0z" fill="#fffef0"/><path d="M4 24h56v4H4z" fill="#7dcfbe"/></g>
+            <g id="bloom"><path fill="#479d79" d="M6 10h3v10H6zM0 13h6v4H0zm9 3h5v3H9z"/><path fill="currentColor" d="M4 0h6v4h4v5h-4v4H4V9H0V4h4z"/><path fill="#ffdb58" d="M5 5h4v4H5z"/></g>
+            <path id="spark" d="M4 0h3v4h4v3H7v4H4V7H0V4h4z" fill="#fffef0"/>
+          </defs>
+          <g class="clouds"><use href="#cloud" x="13" y="26"/><use href="#cloud" x="227" y="56"/><use href="#spark" x="85" y="59"/><use href="#spark" x="212" y="18"/></g>
+          <path fill="var(--hill)" d="M0 92h12v-7h14v-8h18v8h13v10h12v8h17v10h14v7h56v-7h33v-8h15v-6h11v-8h15v-5h17v5h12v7h14v8h27v62H0z"/>
+          <path fill="var(--bush)" d="M0 113h17v7h19v10h16v-4h13v-8h18v7h12v6h15v9h117v-12h17v-8h11v-7h14v-7h17v7h14v50H0z"/>
+          <path fill="var(--land)" d="M0 144h300v46H0z"/><path fill="#ffffff55" d="M0 144h300v4H0zM24 175h14v3H24zm60-18h11v3H84zm122 18h16v3h-16zm53-20h12v3h-12z"/>
+          <use href="#bloom" x="25" y="134" color="#fff7ec"/><use href="#bloom" x="55" y="150" color="#ff91a9"/><use href="#bloom" x="226" y="138" color="#ff91a9"/><use href="#bloom" x="268" y="155" color="#fff7ec"/>
+          <path fill="#386b7544" d="M114 165h72v3h9v5h-9v3h-72v-3h-9v-5h9z"/>
+        </svg>
+        <button id="pet" aria-label="摸摸波可"><img src="assets/face.png" alt="波可"></button>
+        <span id="reaction" aria-hidden="true"></span>
+      </div>
+      <div class="talk" id="speech" role="status">今天也一起加油吧！</div>
+      <div class="device-bottom"><span class="screw"></span><div class="actions">
+        <button data-action="pat" aria-label="摸摸" title="摸摸"></button>
+        <button data-action="feed" aria-label="喂点心" title="喂点心"></button>
+        <button data-action="nap" aria-label="晚安或叫醒" title="晚安或叫醒"></button>
+      </div><span class="grille"></span></div>
+    </aside>
+
+    <section class="agenda" aria-labelledby="date">
+      <div class="agenda-head"><h2 id="date"></h2><div class="week-buttons">
+        <button id="prev" aria-label="上一周" class="arrow" disabled>‹</button><button id="today" data-i18n="today">今天</button><button id="next" aria-label="下一周" class="arrow" disabled>›</button>
+      </div></div>
+      <div id="week" aria-label="选择日期"></div>
+      <div id="dayHead"></div>
+      <div id="items"></div>
+
+      <div class="controls">
+        <p class="ct" data-i18n="demoTitle">试一试：晚回家了怎么办？</p>
+        <p class="cs" data-i18n="scenario">现在 13:00，18:00 收工。选图后你外出，AI 写图注、整理问题；回家先休息，再定稿。换一个到家时间，波可只重排还没开始的事。</p>
+        <div class="preset-row">
+          <span class="lab" data-i18n="homeLabel">到家时间</span>
+          <button class="preset" data-home="930" aria-pressed="true">15:30</button>
+          <button class="preset" data-home="960" aria-pressed="false">16:00</button>
+          <button class="preset" data-home="990" aria-pressed="false">16:30</button>
+        </div>
+        <div class="sliders">
+          <div class="ctl">
+            <label for="home"><span data-i18n="homeSlider">到家</span> <span class="value" id="home-value">15:30</span></label>
+            <input type="range" id="home" min="930" max="1020" step="15" value="930">
+          </div>
+          <div class="ctl">
+            <label for="rest"><span data-i18n="restLabel">回家后休息</span> <span class="value" id="rest-value"></span></label>
+            <input type="range" id="rest" min="0" max="60" step="5" value="30">
+          </div>
+          <div class="ctl">
+            <label for="review"><span data-i18n="reviewLabel">定稿需要</span> <span class="value" id="review-value"></span></label>
+            <input type="range" id="review" min="5" max="60" step="5" value="20">
+          </div>
+          <div class="ctl">
+            <label for="deadline" data-i18n="deadlineLabel">定稿截止</label>
+            <input type="time" id="deadline" value="17:00" step="900">
+          </div>
+        </div>
+        <div class="alert ok" id="alert" role="status"></div>
+        <ul class="handoffs" id="handoffs"></ul>
+        <div class="demo-actions">
+          <button class="btn" id="copy-md" data-i18n="copyMd">复制 Markdown 日程</button>
+          <button class="btn secondary" id="copy-prompt" data-i18n="copyPrompt">复制一段话发给你的 AI</button>
+          <span class="copied" id="copied" hidden></span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="library" id="library" aria-labelledby="reviewTitle">
+    <div class="library-head"><h2 id="reviewTitle"><span id="folderMark"></span><span data-i18n="tabReview">项目评审</span></h2><button id="expand"><span data-i18n="allProjects">全部项目</span> <span aria-hidden="true">↗</span></button></div>
+    <div class="project-grid" id="cards"></div>
+  </section>
+
+  <section class="fullcard">
+    <div>
+      <h2 data-i18n="fullTitle">想每天都用，还带到 Mac 和手机上？</h2>
+      <p data-i18n="fullBody">这个免费演示和完整版用的是同一套界面——付费买的是功能：多日日程、项目评审、清单和笔记保存下来，还有拓麻歌子风 Mac 桌宠浮窗和 iPhone 主屏幕小组件。Lite 用一个下午证明方法，完整版负责让它一直看得见。</p>
+      <ul class="limits">
+        <li data-i18n="limit1">需要能运行本地脚本的 AI 客户端和 Python 3.9+；不含 AI 服务费用。</li>
+        <li data-i18n="limit2">桌宠需要 macOS 13+ 与 Apple 命令行工具，本地编译签名；暂无公证安装包。</li>
+        <li data-i18n="limit3">iPhone 小组件用 Scriptable；可选 iCloud 导出需同一 Apple 账户、同一时区。真机与跨设备同步测试仍在补齐，手机同步请按测试版看待。</li>
+        <li data-i18n="limit4">电脑端勾选和笔记留在浏览器里，不跨设备回写。</li>
+      </ul>
+      <a class="soon" href="https://capafy.ai/zh/agent/otterly-daily-%E6%B3%A2%E5%8F%AF%E6%97%A5%E7%A8%8B-ai-%E6%8E%92%E7%A8%8B-mac-%E6%A1%8C%E5%AE%A0%E4%B8%8E-iphone-%E5%B0%8F%E7%BB%84%E4%BB%B6/9997871162/open" target="_blank" rel="noopener" data-i18n="comingSoon">完整版在 Capafy · US$6.99 一次性买断 ↗</a>
+    </div>
+    <div>
+      <img class="poko" src="assets/Poko.png" alt="Poko">
+      <div class="price">US$6.99<small data-i18n="priceNote">一次性买断，无订阅</small></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="demo-note" data-i18n="footer">免费演示 · 全部在你的浏览器里运行，无账号、无追踪、不上传。演示数据为虚构。</div>
+    <div><a href="https://capafy.ai/zh/agent/otterly-daily-%E6%B3%A2%E5%8F%AF%E6%97%A5%E7%A8%8B-ai-%E6%8E%92%E7%A8%8B-mac-%E6%A1%8C%E5%AE%A0%E4%B8%8E-iphone-%E5%B0%8F%E7%BB%84%E4%BB%B6/9997871162/open" target="_blank" rel="noopener">Otterly Daily · Capafy ↗</a></div>
+  </footer>
+  <div id="notice" role="status"></div>
+</main>
+
+<script>
+"use strict";
+/* Fresh demo JS for Otterly Daily Lite. Fictional scenario only. */
+/* Pixel icons from the original product UI (shared interface artwork). */
+var PALETTE = {k:'#512f46',w:'#fffaf0',r:'#f55378',p:'#ffb3c8',y:'#ffda67',g:'#84d4b6',v:'#aa91ee',o:'#e18c54'};
+var PIXELS = {
+ heart:['..kkk...kkk..','.kpppk.kpppk.','kpwwwpkprrrrk','kpwrrrrrrrrrk','kprrrrrrrrrrk','krrrrrrrrrrrk','.krrrrrrrrrk.','..krrrrrrrk..','...krrrrrk...','....krrrk....','.....krk.....','......k......'],
+ moon:['....kkkk....','..kkyyk.....','.kyyyk......','.kyyyk...y..','kyywk...yyy.','kyywk....y..','kyyyyk......','kyyyyykk..kk','.kyyyyykkkyk','.kyyyyyyyyk.','..kkyyyykk..','....kkkk....'],
+ cake:['.......kg.....','......krk.....','.....krrrk....','....kkkkkk....','..kkwwwwwkk...','.kwwwwwwwwwk..','kwwwwppwwwpwk.','kpppprrppprpk.','kkkkkkkkkkkkk.','kyyyyyyyyyyyk.','kwwwwwwwwwwwk.','koooooooooook.','kkkkkkkkkkkkk.'],
+ folder:['.kkkkkk.........','kyyyyykk........','kyyyyyykkkkkkkk.','kyyyyyyyyyyyyyyk','kykkkkkkkkkkkkkk','kkwwwwwwwwwwwwkk','kppppppppppppppk','kprrrrrrrrrrrrrk','kprrrrrrrrrrrrrk','kprrrrrrrrrrrrrk','kprrrrrrrrrrrrrk','.kkkkkkkkkkkkkk.'],
+ book:['..kkkkkkkkkkk...','.kggggggggggk...','kggkkkkkkkkkgk..','kgkwwwwwwwwkgk..','kgkwrrwwrrwkgk..','kgkwrrrrrrwkgk..','kgkwwrrrrwwkgk..','kgkwwwrrwwwkgk..','kgkwwwwwwwwkgk..','kggkkkkkkkkggk..','kggggggggggggk..','kkkkkkkkkkkkkk..','kwwwwwwwrrwwk...','kwwwwwwwrrwwk...','.kkkkkkkrrkkk...','........r.......'],
+ mail:['..kkk...kkk.....','.kprrk.krrrk....','.krrrkkrrrrk....','..krrrrrrrk.....','...krrrrrk......','.kkkkkkkkkkkkkk.','kwwwwwwwwwwwwwwk','kwkkwwwwwwwwkkwk','kwwwkkwwwwkkwwwk','kwwwwwkkkkwwwwwk','kwwwkkwwwwkkwwwk','kwkkwwwwwwwwkkwk','kwppppppppppppwk','.kkkkkkkkkkkkkk.']
+};
+function pixel(key, empty) {
+  var rows = PIXELS[key] || PIXELS.folder;
+  var w = Math.max.apply(null, rows.map(function (r) { return r.length; }));
+  var rects = rows.map(function (row, y) {
+    return Array.from(row, function (c, x) {
+      return c === '.' ? '' : '<rect fill="' + (empty && c !== 'k' ? '#fff1eb' : PALETTE[c]) + '" x="' + x + '" y="' + y + '" width="1" height="1"/>';
+    }).join('');
+  }).join('');
+  return '<svg class="pixel" aria-hidden="true" shape-rendering="crispEdges" viewBox="0 0 ' + w + ' ' + rows.length + '">' + rects + '</svg>';
+}
+
+var STRINGS = {
+  zh: {
+    brand: "波可的日程", tabSchedule: "我的日程", tabReview: "项目评审",
+    localTime: "本地时间", today: "今天",
+    tagline: "你的 AI，也该有一张日程表。",
+    sub: "把你和 AI 的一天排在同一张表上。休息被保护，交接写清楚，排不下的事明确标出来——绝不偷偷硬塞。拖动下面的到家时间，看波可怎么重排。",
+    bubbleOk: "今天也一起加油吧！", bubbleLate: "晚一点也没关系，休息不动。",
+    bubbleOver: "排不下啦，要你来决定哦。",
+    bubblePat: "嘿嘿，被摸到啦。", bubbleFeed: "点心好吃，继续加油！",
+    bubbleNap: "晚安……明天见。", bubbleWake: "醒啦，今天也一起加油吧！",
+    allProjects: "全部项目",
+    demoTitle: "试一试：晚回家了怎么办？",
+    scenario: "现在 13:00，18:00 收工。选图后你外出，AI 写图注、整理问题；回家先休息，再定稿。换一个到家时间，波可只重排还没开始的事。",
+    homeLabel: "到家时间", homeSlider: "到家", restLabel: "回家后休息",
+    reviewLabel: "定稿需要", deadlineLabel: "定稿截止",
+    copyMd: "复制 Markdown 日程", copyPrompt: "复制一段话发给你的 AI", copied: "已复制！",
+    fullTitle: "想每天都用，还带到 Mac 和手机上？",
+    fullBody: "这个免费演示和完整版用的是同一套界面——付费买的是功能：多日日程、项目评审、清单和笔记保存下来，还有拓麻歌子风 Mac 桌宠浮窗和 iPhone 主屏幕小组件。Lite 用一个下午证明方法，完整版负责让它一直看得见。",
+    limit1: "需要能运行本地脚本的 AI 客户端和 Python 3.9+；不含 AI 服务费用。",
+    limit2: "桌宠需要 macOS 13+ 与 Apple 命令行工具，本地编译签名；暂无公证安装包。",
+    limit3: "iPhone 小组件用 Scriptable；可选 iCloud 导出需同一 Apple 账户、同一时区。真机与跨设备同步测试仍在补齐，手机同步请按测试版看待。",
+    limit4: "电脑端勾选和笔记留在浏览器里，不跨设备回写。",
+    comingSoon: "完整版在 Capafy · US$6.99 一次性买断 ↗",
+    priceNote: "一次性买断，无订阅",
+    footer: "免费演示 · 全部在你的浏览器里运行，无账号、无追踪、不上传。演示数据为虚构。",
+    min: "分钟", dateTitle: "12月17日", dateDow: "星期四",
+    week: ["周一", "周二", "周三", "今天", "周五", "周六", "周日"],
+    summary: function (n, m) { return n + " 项 · " + m + " 分钟"; },
+    todayPlan: "今日安排",
+    aiNote: function (m) { return "AI · 2 项 · " + m + " 分钟 · 不计入个人时间"; },
+    tags: { proj: "项目", list: "清单 ›", cal: "日程", plan: "计划中", over: "排不下" },
+    tasks: {
+      pick:    { title: "春季画册 · 选三张作品", desc: "交三个编号和一句要求", tags: ["proj", "list"] },
+      outing:  { title: "外出", desc: "", tags: ["cal"] },
+      captions:{ title: "AI · 春季画册", desc: "起草两版图注 · 三组图注，标明未确认的信息" },
+      faq:     { title: "AI · 工作坊", desc: "整理报名常见问题 · 一页答疑草稿" },
+      rest:    { title: "回家休息", desc: "", tags: ["cal"] },
+      review:  { title: "春季画册 · 选定图注", desc: "每张选一版，或写修改意见", tags: ["proj", "list"] }
+    },
+    who: { human: "本人", ai: "AI", fixed: "固定", rest: "休息" },
+    handoffs: [
+      "你 → AI：13:15 前交三个编号和一句要求。",
+      "AI → 你：图注草稿（待核实项已标记）和答疑草稿。排了时间不等于交付，要看实际草稿。",
+      "你：休息完整结束后，在截止前定稿。"
+    ],
+    cards: [
+      { cls: "mint",   title: "春季画册", detail: "选三张作品", note: "本人 15 分钟选图，AI 接力写图注，回来再定稿。" },
+      { cls: "peach",  title: "工作坊", detail: "整理报名常见问题", note: "你外出时 AI 先整理，回来只看一页草稿。" },
+      { cls: "butter", title: "免费版能做什么", detail: "今天这一天，双线排好", note: "单日排程、晚归重排、交接清单，外加可安装的 Skill。" },
+      { cls: "lilac",  title: "完整版多什么", detail: "功能，不是界面", note: "多日保存、项目评审、Mac 桌宠浮窗、iPhone 小组件。" }
+    ],
+    fits: function (slack) { return "排得下，距截止还有 " + slack + " 分钟余量。休息没有被动过。"; },
+    overflow: function (end, deadline) {
+      return "排不下：休息完整保留时，定稿要到 " + end + " 才结束，超过 " + deadline +
+        " 的截止。没有偷偷缩短任何一项。你可以选：把截止延到 " + end + "、缩短定稿、或少做一版草稿——由你决定。";
+    },
+    mdTitle: "## 今天下午——本人 + AI",
+    mdTotals: function (h, a) { return "本人新增工作：" + h + " 分钟 · AI 计划工作：" + a + " 分钟"; },
+    prompt: function (home, rest, review, deadline) {
+      return "请把今天下午排成我和 AI 的双线日程。现在 13:00，我 18:00 收工。" +
+        "我要先花 15 分钟选三张作品，然后外出到 " + home + " 回家。" +
+        "AI 13:30 拿到选图后开始：45 分钟写两版图注，再 25 分钟整理工作坊报名问题。" +
+        "回家后我要休息 " + rest + " 分钟，请完整保护、不要缩短。" +
+        "休息后我需要 " + review + " 分钟选定图注，" + deadline + " 前必须定完。" +
+        "请给一张按时间交错的双线表，写清每次交接要看到什么，并分别统计我新增的工作分钟和 AI 计划分钟。" +
+        "如果排不下，请明确标出并给选项，不要偷偷缩短休息或改截止。只排计划，不要声称任何事已完成。";
+    }
+  },
+  en: {
+    brand: "Otterly Daily", tabSchedule: "My Schedule", tabReview: "Projects",
+    localTime: "Local time", today: "Today",
+    tagline: "Your AI has a schedule too.",
+    sub: "Plan your day and your AI's day on one table. Rest stays protected, handoffs are explicit, and whatever cannot fit gets flagged — never silently squeezed. Drag the home time and watch Poko replan.",
+    bubbleOk: "Let's do our best today!",
+    bubbleLate: "A little late is fine — rest stays put.",
+    bubbleOver: "It doesn't fit. Your call!",
+    bubblePat: "Hehe, that tickles.", bubbleFeed: "Yum. Back to it!",
+    bubbleNap: "Good night… see you tomorrow.", bubbleWake: "I'm up! Let's do our best today!",
+    allProjects: "All projects",
+    demoTitle: "Try it: what if you're home late?",
+    scenario: "It's 13:00, you finish at 18:00. After picking pieces you're out while your AI drafts captions and organises questions; home, rest, then final review. Change the home time — Poko only moves what hasn't started.",
+    homeLabel: "Home at", homeSlider: "Home", restLabel: "Rest after home",
+    reviewLabel: "Final review", deadlineLabel: "Review deadline",
+    copyMd: "Copy as Markdown", copyPrompt: "Copy a prompt for your AI", copied: "Copied!",
+    fullTitle: "Want this every day, on your Mac and phone?",
+    fullBody: "This free demo uses the same interface as the full version — what you pay for is functionality: multi-day plans, project reviews, checklists and notes that persist, a Tamagotchi-style Mac desktop-pet float, and an iPhone home-screen widget. Lite proves the method for one afternoon; the full version is the part that stays visible.",
+    limit1: "Needs your own AI client that can run local scripts, plus Python 3.9+. No AI service is included.",
+    limit2: "Desktop pet: macOS 13+ with Apple command-line tools, built and signed locally; no notarised installer yet.",
+    limit3: "iPhone widget uses Scriptable; optional iCloud export needs the same Apple account and timezone. Real-device and cross-device sync testing is still being completed, so treat phone sync as beta.",
+    limit4: "Checklists and notes stay in your browser on the computer; they do not write back across devices.",
+    comingSoon: "Full version on Capafy · US$6.99 one-time ↗",
+    priceNote: "one-time, no subscription",
+    footer: "Free demo · runs entirely in your browser. No account, no tracking, nothing uploaded. Fictional demo data.",
+    min: "min", dateTitle: "Dec 17", dateDow: "Thursday",
+    week: ["Mon", "Tue", "Wed", "Today", "Fri", "Sat", "Sun"],
+    summary: function (n, m) { return n + " items · " + m + " min"; },
+    todayPlan: "Today's plan",
+    aiNote: function (m) { return "AI · 2 items · " + m + " min · not counted in your time"; },
+    tags: { proj: "Project", list: "List ›", cal: "Calendar", plan: "Planned", over: "Won't fit" },
+    tasks: {
+      pick:    { title: "Spring Album · Pick three pieces", desc: "Hand over three IDs and one requirement", tags: ["proj", "list"] },
+      outing:  { title: "Out", desc: "", tags: ["cal"] },
+      captions:{ title: "AI · Spring Album", desc: "Draft two caption versions · three sets, unverified items flagged" },
+      faq:     { title: "AI · Workshop", desc: "Organise signup questions · one-page FAQ draft" },
+      rest:    { title: "Home, rest", desc: "", tags: ["cal"] },
+      review:  { title: "Spring Album · Final captions", desc: "Pick a version per piece, or note edits", tags: ["proj", "list"] }
+    },
+    who: { human: "You", ai: "AI", fixed: "Fixed", rest: "Rest" },
+    handoffs: [
+      "You → AI: three piece IDs and one requirement, by 13:15.",
+      "AI → You: caption drafts with unverified items flagged, plus the FAQ draft. Planned time is not delivery — check the actual drafts.",
+      "You: final picks before the deadline, after your full rest."
+    ],
+    cards: [
+      { cls: "mint",   title: "Spring Album", detail: "Pick three pieces", note: "You pick for 15 minutes, the AI drafts captions, you finalise when back." },
+      { cls: "peach",  title: "Workshop", detail: "Organise signup questions", note: "The AI sorts them while you're out; you read one page." },
+      { cls: "butter", title: "What Lite does", detail: "Today, on two lanes", note: "One-day planning, late-return replan, handoff checklist, installable skill." },
+      { cls: "lilac",  title: "What full adds", detail: "Functionality, not UI", note: "Multi-day saving, project reviews, Mac pet float, iPhone widget." }
+    ],
+    fits: function (slack) { return "It fits, with " + slack + " min to spare before the deadline. Rest is untouched."; },
+    overflow: function (end, deadline) {
+      return "It doesn't fit: with your full rest protected, the review would end at " + end +
+        ", past the " + deadline + " deadline. Nothing was shortened to hide that. " +
+        "Your options: move the deadline to " + end + ", shorten the review, or drop a draft — your call.";
+    },
+    mdTitle: "## This afternoon — you + AI",
+    mdTotals: function (h, a) { return "Your added work: " + h + " min · AI planned work: " + a + " min"; },
+    prompt: function (home, rest, review, deadline) {
+      return "Plan this afternoon for me and my AI on two lanes. It's 13:00, I finish at 18:00. " +
+        "I need 15 minutes to pick three portfolio pieces, then I'm out until " + home + ". " +
+        "The AI can start at 13:30 once it has my picks: 45 minutes drafting captions, then 25 minutes organising workshop signup questions. " +
+        "When I get home I need " + rest + " minutes of rest — protect it, don't shorten it. " +
+        "After resting I need " + review + " minutes to pick final captions, done by " + deadline + ". " +
+        "Show one table with both lanes interleaved by time, what each handoff must include, my added-work minutes and the AI's planned minutes separately. " +
+        "If something cannot fit, flag it and offer options instead of silently squeezing rest or moving the deadline. Planning only — don't claim anything is done.";
+    }
+  }
+};
+
+var lang = "zh";
+var els = {};
+["home", "rest", "review", "deadline", "home-value", "rest-value", "review-value",
+ "alert", "items", "handoffs", "copy-md", "copy-prompt", "copied",
+ "lang-en", "lang-zh", "clock", "week", "dayHead", "date", "speech",
+ "console", "reaction", "pet", "cards", "today", "navHome", "navReviews"
+].forEach(function (id) { els[id] = document.getElementById(id); });
+
+function fmt(minutes) {
+  var h = Math.floor(minutes / 60), m = minutes % 60;
+  return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m;
+}
+function parseTime(value, fallback) {
+  var parts = String(value || "").split(":");
+  if (parts.length !== 2) return fallback;
+  var total = Number(parts[0]) * 60 + Number(parts[1]);
+  return isNaN(total) ? fallback : total;
+}
+function tickClock() {
+  var now = new Date();
+  els.clock.textContent = fmt(now.getHours() * 60 + now.getMinutes());
+}
+
+function buildPlan() {
+  var home = Number(els.home.value);
+  var rest = Number(els.rest.value);
+  var review = Number(els.review.value);
+  var deadline = parseTime(els.deadline.value, 17 * 60);
+  var restEnd = home + rest;
+  var reviewEnd = restEnd + review;
+  var rows = [
+    { start: 13 * 60, end: 13 * 60 + 15, who: "human", key: "pick" },
+    { start: 13 * 60 + 30, end: home, who: "fixed", key: "outing" },
+    { start: 13 * 60 + 30, end: 14 * 60 + 15, who: "ai", key: "captions" },
+    { start: 14 * 60 + 15, end: 14 * 60 + 40, who: "ai", key: "faq", sho: true }
+  ];
+  if (rest > 0) rows.push({ start: home, end: restEnd, who: "rest", key: "rest" });
+  rows.push({ start: restEnd, end: reviewEnd, who: "human", key: "review",
+              overflow: reviewEnd > deadline });
+  rows.sort(function (a, b) { return a.start - b.start || a.end - b.end; });
+  return {
+    home: home, rest: rest, review: review, deadline: deadline, rows: rows,
+    reviewEnd: reviewEnd, humanMinutes: 15 + review, aiMinutes: 70,
+    overflow: reviewEnd > deadline, slack: deadline - reviewEnd
+  };
+}
+
+function render() {
+  var s = STRINGS[lang];
+  var plan = buildPlan();
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  document.querySelectorAll("[data-i18n]").forEach(function (node) {
+    var key = node.getAttribute("data-i18n");
+    if (typeof s[key] === "string") node.textContent = s[key];
+  });
+  els["lang-en"].setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+  els["lang-zh"].setAttribute("aria-pressed", lang === "zh" ? "true" : "false");
+  document.querySelectorAll(".preset").forEach(function (btn) {
+    btn.setAttribute("aria-pressed",
+      Number(btn.getAttribute("data-home")) === plan.home ? "true" : "false");
+  });
+  els["home-value"].textContent = fmt(plan.home);
+  els["rest-value"].textContent = plan.rest + " " + s.min;
+  els["review-value"].textContent = plan.review + " " + s.min;
+  els.date.innerHTML = "";
+  els.date.appendChild(document.createTextNode(s.dateTitle));
+  var dow = document.createElement("span");
+  dow.textContent = s.dateDow;
+  els.date.appendChild(dow);
+  if (!els.console.classList.contains("nap")) {
+    els.speech.textContent = plan.overflow ? s.bubbleOver
+      : (plan.home > 930 ? s.bubbleLate : s.bubbleOk);
+  }
+
+  els.week.innerHTML = "";
+  [14, 15, 16, 17, 18, 19, 20].forEach(function (dom, i) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.disabled = i !== 3;
+    if (i === 3) { btn.setAttribute("aria-selected", "true"); btn.className = "current"; }
+    var label = document.createElement("span");
+    label.textContent = s.week[i];
+    var strong = document.createElement("strong");
+    strong.textContent = dom;
+    var dots = document.createElement("span");
+    dots.className = "dots";
+    if (i === 3) {
+      ["pink", "green"].forEach(function (tone) {
+        var dot = document.createElement("i");
+        dot.className = tone;
+        dot.style.background = tone === "pink" ? "#ec668f" : "#339680";
+        dots.appendChild(dot);
+      });
+    }
+    btn.appendChild(label); btn.appendChild(strong); btn.appendChild(dots);
+    els.week.appendChild(btn);
+  });
+
+  els.dayHead.innerHTML = "";
+  var sub = document.createElement("div");
+  sub.className = "date-sub";
+  var subTitle = document.createElement("span");
+  subTitle.textContent = s.todayPlan;
+  var subCount = document.createElement("small");
+  subCount.textContent = s.summary(4, plan.humanMinutes);
+  sub.appendChild(subTitle); sub.appendChild(subCount);
+  var note = document.createElement("span");
+  note.className = "work-note";
+  note.textContent = s.aiNote(plan.aiMinutes);
+  els.dayHead.appendChild(sub); els.dayHead.appendChild(note);
+
+  var alert = els.alert;
+  if (plan.overflow) {
+    alert.className = "alert over";
+    alert.textContent = s.overflow(fmt(plan.reviewEnd), fmt(plan.deadline));
+  } else {
+    alert.className = "alert ok";
+    alert.textContent = s.fits(plan.slack);
+  }
+
+  els.items.innerHTML = "";
+  plan.rows.forEach(function (row) {
+    var task = s.tasks[row.key];
+    if (row.who === "ai") {
+      var work = document.createElement("div");
+      work.className = "work" + (row.sho ? " sho" : "");
+      var wtime = document.createElement("time");
+      wtime.textContent = fmt(row.start) + " – " + fmt(row.end);
+      var wbody = document.createElement("div");
+      var wb = document.createElement("b");
+      wb.textContent = task.title;
+      var wsmall = document.createElement("small");
+      wsmall.textContent = task.desc;
+      wbody.appendChild(wb); wbody.appendChild(wsmall);
+      var state = document.createElement("span");
+      state.textContent = s.tags.plan;
+      work.appendChild(wtime); work.appendChild(wbody); work.appendChild(state);
+      els.items.appendChild(work);
+      return;
+    }
+    var div = document.createElement("div");
+    div.className = "task" + (row.overflow ? " hot" : "");
+    var check = document.createElement("input");
+    check.type = "checkbox";
+    check.setAttribute("aria-label", task.title);
+    check.addEventListener("change", function () {
+      div.classList.toggle("done", check.checked);
+    });
+    var time = document.createElement("time");
+    time.textContent = fmt(row.start) + " – " + fmt(row.end);
+    var strong = document.createElement("strong");
+    strong.appendChild(document.createTextNode(task.title));
+    if (task.desc) {
+      var small = document.createElement("small");
+      small.textContent = task.desc;
+      strong.appendChild(small);
+    }
+    var tags = document.createElement("span");
+    tags.className = "tags";
+    var tagKeys = row.overflow ? ["over"] : (task.tags || []);
+    tagKeys.forEach(function (k) {
+      var tag = document.createElement("span");
+      tag.className = "tag " + (k === "cal" ? "green" : "pink");
+      tag.textContent = s.tags[k];
+      tags.appendChild(tag);
+    });
+    div.appendChild(check); div.appendChild(time);
+    div.appendChild(strong); div.appendChild(tags);
+    els.items.appendChild(div);
+  });
+
+  els.handoffs.innerHTML = "";
+  s.handoffs.forEach(function (item) {
+    var li = document.createElement("li");
+    li.textContent = item;
+    els.handoffs.appendChild(li);
+  });
+
+  els.cards.innerHTML = "";
+  s.cards.forEach(function (card) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "project " + card.cls;
+    var top = document.createElement("span");
+    top.className = "project-top";
+    top.innerHTML = pixel('folder') + '<span class="launch" aria-hidden="true">↗</span>';
+    var b = document.createElement("b");
+    b.textContent = card.title;
+    var small = document.createElement("small");
+    small.textContent = card.detail;
+    var detail = document.createElement("span");
+    detail.className = "detail";
+    detail.textContent = card.note;
+    btn.appendChild(top); btn.appendChild(b);
+    btn.appendChild(small); btn.appendChild(detail);
+    els.cards.appendChild(btn);
+  });
+  return plan;
+}
+
+function copyText(text) {
+  function done() {
+    els.copied.textContent = STRINGS[lang].copied;
+    els.copied.hidden = false;
+    setTimeout(function () { els.copied.hidden = true; }, 2200);
+  }
+  function fallback() {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.style.position = "fixed"; area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand("copy"); } catch (e) { /* manual copy */ }
+    document.body.removeChild(area);
+    done();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else { fallback(); }
+}
+
+els["copy-md"].addEventListener("click", function () {
+  var s = STRINGS[lang], plan = buildPlan();
+  var lines = [s.mdTitle, "", s.mdTotals(plan.humanMinutes, plan.aiMinutes), ""];
+  plan.rows.forEach(function (row) {
+    var task = s.tasks[row.key];
+    lines.push("- " + fmt(row.start) + "–" + fmt(row.end) + " [" + s.who[row.who] + "] " +
+      task.title + (task.desc ? " — " + task.desc : "") +
+      (row.overflow ? " ⚠" : ""));
+  });
+  if (plan.overflow) lines.push("", "⚠ " + s.overflow(fmt(plan.reviewEnd), fmt(plan.deadline)));
+  copyText(lines.join("\n"));
+});
+els["copy-prompt"].addEventListener("click", function () {
+  var plan = buildPlan();
+  copyText(STRINGS[lang].prompt(fmt(plan.home), plan.rest, plan.review, fmt(plan.deadline)));
+});
+
+["home", "rest", "review", "deadline"].forEach(function (id) {
+  els[id].addEventListener("input", render);
+});
+document.querySelectorAll(".preset").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    els.home.value = btn.getAttribute("data-home");
+    render();
+  });
+});
+els.today.addEventListener("click", function () {
+  els.home.value = 930; els.rest.value = 30;
+  els.review.value = 20; els.deadline.value = "17:00";
+  render();
+});
+els["lang-en"].addEventListener("click", function () { lang = "en"; render(); });
+els["lang-zh"].addEventListener("click", function () { lang = "zh"; render(); });
+
+function setNav(which) {
+  els.navHome.setAttribute("aria-pressed", which === "home" ? "true" : "false");
+  els.navReviews.setAttribute("aria-pressed", which === "reviews" ? "true" : "false");
+}
+els.navHome.addEventListener("click", function () {
+  setNav("home");
+  document.getElementById("board").scrollIntoView({ behavior: "smooth" });
+});
+els.navReviews.addEventListener("click", function () {
+  setNav("reviews");
+  document.getElementById("library").scrollIntoView({ behavior: "smooth" });
+});
+document.getElementById("expand").addEventListener("click", function () {
+  document.getElementById("library").scrollIntoView({ behavior: "smooth" });
+});
+
+function react(icon, line) {
+  els.reaction.innerHTML = icon;
+  els.reaction.classList.remove("pop");
+  void els.reaction.offsetWidth;
+  els.reaction.classList.add("pop");
+  if (line) els.speech.textContent = line;
+}
+function pat() { react(pixel('heart'), STRINGS[lang].bubblePat); }
+els.pet.addEventListener("click", pat);
+document.querySelectorAll(".actions button").forEach(function (btn) {
+  var action = btn.getAttribute("data-action");
+  btn.innerHTML = pixel(action === "pat" ? "heart" : action === "feed" ? "cake" : "moon");
+  btn.addEventListener("click", function () {
+    var s = STRINGS[lang];
+    if (action === "pat") pat();
+    else if (action === "feed") react(pixel('cake'), s.bubbleFeed);
+    else {
+      var nap = els.console.classList.toggle("nap");
+      react(pixel('moon'), nap ? s.bubbleNap : s.bubbleWake);
+      if (!nap) render();
+    }
+  });
+});
+
+document.getElementById("brandMark").innerHTML = pixel('heart');
+document.getElementById("folderMark").innerHTML = pixel('folder');
+document.getElementById("affection").innerHTML =
+  pixel('heart', true) + pixel('heart', true) + pixel('heart', true);
+els.reaction.innerHTML = pixel('heart');
+els.reaction.classList.add("between");
+
+tickClock();
+setInterval(tickClock, 30000);
+render();
+</script>
+</body>
+</html>
