@@ -1,5 +1,7 @@
 # Otterly Daily Lite 🦦
 
+**English** | [中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
+
 **Your AI has a schedule too.**
 
 Most planners schedule *you*. Otterly Daily plans two lanes side by side:
@@ -14,8 +16,6 @@ entirely in your browser.
 ```sh
 npx skills add magnolooo/otterly-daily-lite
 ```
-
-> 中文说明：[README.zh-CN.md](README.zh-CN.md)
 
 ![Otterly Daily Lite demo: drag the home time later — rest stays protected, and what cannot fit is flagged in red](docs/demo.gif)
 

@@ -1,5 +1,7 @@
 # Otterly Daily Lite 波可日程 🦦
 
+[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
+
 **你的 AI，也该有一张日程表。**
 
 大多数日程工具只排「你」。Otterly Daily 把两条线排在同一张表上：
@@ -14,9 +16,7 @@
 npx skills add magnolooo/otterly-daily-lite
 ```
 
-> English: [README.md](README.md)
-
-![Otterly Daily Lite 演示（英文版）：把到家时间往后拖——休息不被压缩，排不下的明确标红](docs/demo.gif)
+![Otterly Daily Lite 中文演示：把到家时间往后拖——休息不被压缩，排不下的明确标红](docs/screenshot-zh.png)
 
 演示支持**中文 / English / 日本語 / 한국어**四语（默认英文）——在
 [演示页](https://magnolooo.github.io/otterly-daily-lite/)切换语言，
