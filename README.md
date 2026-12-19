@@ -19,6 +19,12 @@ npx skills add magnolooo/otterly-daily-lite
 
 ![Otterly Daily Lite demo: drag the home time later — rest stays protected, and what cannot fit is flagged in red](docs/demo.gif)
 
+The demo speaks **English / 中文 / 日本語 / 한국어** (English by default) —
+switch the language on the [demo page](https://magnolooo.github.io/otterly-daily-lite/)
+and the whole interface, descriptions and preview screenshot follow.
+Screenshots: [English](docs/screenshot-en.png) · [中文](docs/screenshot-zh.png) ·
+[日本語](docs/screenshot-ja.png) · [한국어](docs/screenshot-ko.png)
+
 The demo uses the **same interface as the full version** — the paid value
 is functionality (multi-day plans, persistence, project reviews, the Mac
 desktop-pet float, and the iPhone widget), not the UI.
@@ -53,7 +59,7 @@ Try dragging the home time in the [demo](https://magnolooo.github.io/otterly-dai
 ## What's in this repo
 
 - **`index.html`** + **`assets/`** — the zero-install demo on the original
-  Otterly Daily interface. No dependencies, no tracking. English / 中文.
+  Otterly Daily interface. No dependencies, no tracking. English / 中文 / 日本語 / 한국어, English by default.
 - **`skills/otterly-daily/SKILL.md`** — the agent skill: dual-lane rules,
   rest protection, dependency and handoff handling, late-return replanning
   (only unstarted work moves), overflow honesty, replies in your language.
@@ -84,7 +90,7 @@ not the interface and not un-crippling.
 | Mac desktop pet (Tamagotchi-style) | — | ✅ |
 | iPhone home-screen widget & phone page | — | ✅ |
 | Saved data across days | nothing saved | stored locally |
-| Languages | demo EN/中文; skill replies in your language | 中文 / 日本語 / English / 한국어 |
+| Languages | demo EN/中文/日本語/한국어; skill replies in your language | 中文 / 日本語 / English / 한국어 |
 
 **[Full version: US$6.99 one-time on Capafy ↗](https://capafy.ai/zh/agent/otterly-daily-%E6%B3%A2%E5%8F%AF%E6%97%A5%E7%A8%8B-ai-%E6%8E%92%E7%A8%8B-mac-%E6%A1%8C%E5%AE%A0%E4%B8%8E-iphone-%E5%B0%8F%E7%BB%84%E4%BB%B6/9997871162/open)**
 No subscription. Honest requirements before you buy:

@@ -16,7 +16,13 @@ npx skills add magnolooo/otterly-daily-lite
 
 > English: [README.md](README.md)
 
-![Otterly Daily Lite 演示：把到家时间往后拖——休息不被压缩，排不下的明确标红](docs/demo.gif)
+![Otterly Daily Lite 演示（英文版）：把到家时间往后拖——休息不被压缩，排不下的明确标红](docs/demo.gif)
+
+演示支持**中文 / English / 日本語 / 한국어**四语（默认英文）——在
+[演示页](https://magnolooo.github.io/otterly-daily-lite/)切换语言，
+界面、描述文案和预览截图会一起换成对应语言。
+四语截图：[English](docs/screenshot-en.png) · [中文](docs/screenshot-zh.png) ·
+[日本語](docs/screenshot-ja.png) · [한국어](docs/screenshot-ko.png)
 
 演示用的是**和完整版同一套界面**——付费买的是功能
 （多日日程、保存、项目评审、Mac 桌宠浮窗、iPhone 小组件），不是 UI。
@@ -49,7 +55,7 @@ npx skills add magnolooo/otterly-daily-lite
 ## 仓库里有什么
 
 - **`index.html`** + **`assets/`**——零安装演示，用波可日程原版界面，
-  零依赖、无追踪，中英双语。
+  零依赖、无追踪，中/英/日/韩四语，默认英文。
 - **`skills/otterly-daily/SKILL.md`**——Agent Skill：双线规则、休息保护、
   依赖与交接处理、晚归只重排未开始的事、排不下时诚实标注、
   用你的语言回复。
@@ -77,7 +83,7 @@ npx skills add magnolooo/otterly-daily-lite
 | Mac 拓麻歌子桌宠 | — | ✅ |
 | iPhone 小组件与手机日程页 | — | ✅ |
 | 跨天保存 | 不保存 | 本地保存 |
-| 语言 | 演示英/中；Skill 跟随你的语言 | 中 / 日 / 英 / 韩 |
+| 语言 | 演示英/中/日/韩；Skill 跟随你的语言 | 中 / 日 / 英 / 韩 |
 
 **[完整版 US$6.99 一次性买断，在 Capafy ↗](https://capafy.ai/zh/agent/otterly-daily-%E6%B3%A2%E5%8F%AF%E6%97%A5%E7%A8%8B-ai-%E6%8E%92%E7%A8%8B-mac-%E6%A1%8C%E5%AE%A0%E4%B8%8E-iphone-%E5%B0%8F%E7%BB%84%E4%BB%B6/9997871162/open)**
 无订阅。购买前先看清条件：

@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>波可的日程 · Otterly Daily Lite</title>
-<meta name="description" content="把你和 AI 的一天排在同一张表上。60 秒零安装演示：双线日程保护休息，排不下的事明确标出。">
+<title>Otterly Daily Lite · Your AI has a schedule too</title>
+<meta name="description" content="Plan your day and your AI's day on one table. 60-second zero-install demo in English, 中文, 日本語 and 한국어: dual-lane scheduling that protects rest and flags whatever cannot fit.">
 <style>
 :root{--ink:#512f46;--pink:#ffabc1;--pink2:#ff719b;--paper:#fffdf5;--dim:#826779;--red:#b0365b;--frame:2.5px solid var(--ink);--mono:"SF Mono",Menlo,monospace}
 *{box-sizing:border-box}
-body{margin:0;background-color:#fff7ed;background-image:linear-gradient(90deg,#efbaac30 1px,transparent 1px),linear-gradient(#efbaac30 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:ui-rounded,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.45}
+body{margin:0;background-color:#fff7ed;background-image:linear-gradient(90deg,#efbaac30 1px,transparent 1px),linear-gradient(#efbaac30 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:ui-rounded,"PingFang SC","Hiragino Sans","Noto Sans JP","Apple SD Gothic Neo","Noto Sans KR","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.45}
 h1,h2,h3,p{margin:0}button,a,input,textarea,select{font:inherit;color:inherit}a{color:inherit;text-decoration:none}button{cursor:pointer;border:0;padding:0;background:transparent;font-weight:650}button:disabled{opacity:.35;cursor:default}a:hover,button:not(:disabled):hover{color:var(--red)}:focus-visible{outline:3px solid #26867d;outline-offset:3px}svg.pixel{height:100%;width:100%;display:block} [hidden]{display:none!important}
 main{width:min(1112px,93%);margin:auto;padding:26px 0 20px}
 header,nav,.brand,.clock,.device-top,.actions,.device-bottom,.agenda-head,.week-buttons,.library-head,.library h2,footer,footer>div,#extra,.task,.project-top,.links,.tabs,.date-sub,.formbar{display:flex;align-items:center}
@@ -112,7 +112,7 @@ textarea,input[type=text]{border:1.5px solid #a78b94;background:white;padding:11
 /* ---- Lite demo additions, in the original UI language ---- */
 header{margin-bottom:14px}
 .clock .lang{display:flex;gap:5px;margin-left:4px}
-.clock .lang button{border:1.6px solid var(--ink);background:var(--paper);border-radius:20px;padding:2px 11px;font-size:12.5px;box-shadow:0 2px var(--ink)}
+.clock .lang button{border:1.6px solid var(--ink);background:var(--paper);border-radius:20px;padding:2px 9px;font-size:12.5px;box-shadow:0 2px var(--ink);white-space:nowrap}
 .clock .lang button[aria-pressed=true]{background:#ffb3c7}
 .demo-intro{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin:2px 2px 20px}
 .demo-intro .tagline{font-size:clamp(19px,2.6vw,25px);font-weight:850;color:var(--red);margin:0}
@@ -155,34 +155,40 @@ header{margin-bottom:14px}
 .fullcard .price small{display:block;font-size:12.5px;font-weight:650;color:var(--dim)}
 .fullcard .poko{width:118px;display:block;margin:0 auto 8px}
 footer .demo-note{font-size:12.5px}
+.preview{margin-top:30px;border:var(--frame);box-shadow:0 5px 0 var(--ink);border-radius:26px;background:var(--paper);padding:20px 26px 24px}
+.preview h2{font-size:20px;margin-bottom:4px}
+.preview .pcap{color:var(--dim);font-size:13px;margin-bottom:14px}
+.preview img{display:block;width:100%;height:auto;border:2px solid var(--ink);border-radius:16px}
 #reviewTitle>span:last-child{width:auto;height:auto}
 #affection svg{width:19px;height:17px;flex-shrink:0}
 .brand-mark svg{width:33px;height:32px}
 @media(max-width:800px){.demo-intro{margin-bottom:16px}.sliders{grid-template-columns:1fr 1fr}.fullcard{grid-template-columns:1fr}.fullcard .price{text-align:left}.fullcard .poko{margin:0 0 8px}}
-@media(max-width:480px){.sliders{grid-template-columns:1fr}.clock .lang button{padding:2px 9px}.task .tags{display:none}.task.hot .tags{display:flex}.fullcard{padding:18px}}
+@media(max-width:480px){.sliders{grid-template-columns:1fr}.clock .lang button{padding:2px 7px;font-size:12px}.preview{padding:16px 14px 18px}.task .tags{display:none}.task.hot .tags{display:flex}.fullcard{padding:18px}}
 </style>
 </head>
 <body>
 <main>
   <header>
-    <div class="brand"><span class="brand-mark" id="brandMark"></span><h1 data-i18n="brand">波可的日程</h1></div>
-    <nav aria-label="主导航"><button id="navHome" aria-pressed="true" data-i18n="tabSchedule">我的日程</button><button id="navReviews" aria-pressed="false" data-i18n="tabReview">项目评审</button></nav>
-    <div class="clock"><span data-i18n="localTime">本地时间</span><time id="clock">--:--</time>
+    <div class="brand"><span class="brand-mark" id="brandMark"></span><h1 data-i18n="brand">Otterly Daily</h1></div>
+    <nav id="mainNav" aria-label="Main"><button id="navHome" aria-pressed="true" data-i18n="tabSchedule">My Schedule</button><button id="navReviews" aria-pressed="false" data-i18n="tabReview">Projects</button></nav>
+    <div class="clock"><span data-i18n="localTime">Local time</span><time id="clock">--:--</time>
       <div class="lang" role="group" aria-label="Language">
-        <button id="lang-zh" aria-pressed="true">中文</button>
-        <button id="lang-en" aria-pressed="false">EN</button>
+        <button id="lang-en" aria-pressed="true">EN</button>
+        <button id="lang-zh" aria-pressed="false">中文</button>
+        <button id="lang-ja" aria-pressed="false">日本語</button>
+        <button id="lang-ko" aria-pressed="false">한국어</button>
       </div>
     </div>
   </header>
 
   <div class="demo-intro">
-    <p class="tagline" data-i18n="tagline">你的 AI，也该有一张日程表。</p>
-    <p class="sub" data-i18n="sub">把你和 AI 的一天排在同一张表上。休息被保护，交接写清楚，排不下的事明确标出来——绝不偷偷硬塞。拖动下面的到家时间，看波可怎么重排。</p>
+    <p class="tagline" data-i18n="tagline">Your AI has a schedule too.</p>
+    <p class="sub" data-i18n="sub">Plan your day and your AI's day on one table. Rest stays protected, handoffs are explicit, and whatever cannot fit gets flagged — never silently squeezed. Drag the home time and watch Poko replan.</p>
   </div>
 
   <div class="board" id="board">
-    <aside class="console" id="console" aria-label="电子宠物波可">
-      <div class="device-top"><b>POKO</b><div id="affection" aria-label="今天收集的爱心"></div></div>
+    <aside class="console" id="console" aria-label="Poko, the desktop pet">
+      <div class="device-top"><b>POKO</b><div id="affection" aria-label="Hearts collected today"></div></div>
       <div class="screen">
         <svg class="scene" viewBox="0 0 300 190" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">
           <defs>
@@ -197,88 +203,94 @@ footer .demo-note{font-size:12.5px}
           <use href="#bloom" x="25" y="134" color="#fff7ec"/><use href="#bloom" x="55" y="150" color="#ff91a9"/><use href="#bloom" x="226" y="138" color="#ff91a9"/><use href="#bloom" x="268" y="155" color="#fff7ec"/>
           <path fill="#386b7544" d="M114 165h72v3h9v5h-9v3h-72v-3h-9v-5h9z"/>
         </svg>
-        <button id="pet" aria-label="摸摸波可"><img src="assets/face.png" alt="波可"></button>
+        <button id="pet" aria-label="Pat Poko"><img src="assets/face.png" alt="Poko"></button>
         <span id="reaction" aria-hidden="true"></span>
       </div>
-      <div class="talk" id="speech" role="status">今天也一起加油吧！</div>
+      <div class="talk" id="speech" role="status">Let's do our best today!</div>
       <div class="device-bottom"><span class="screw"></span><div class="actions">
-        <button data-action="pat" aria-label="摸摸" title="摸摸"></button>
-        <button data-action="feed" aria-label="喂点心" title="喂点心"></button>
-        <button data-action="nap" aria-label="晚安或叫醒" title="晚安或叫醒"></button>
+        <button data-action="pat" aria-label="Pat" title="Pat"></button>
+        <button data-action="feed" aria-label="Feed a snack" title="Feed a snack"></button>
+        <button data-action="nap" aria-label="Sleep or wake" title="Sleep or wake"></button>
       </div><span class="grille"></span></div>
     </aside>
 
     <section class="agenda" aria-labelledby="date">
       <div class="agenda-head"><h2 id="date"></h2><div class="week-buttons">
-        <button id="prev" aria-label="上一周" class="arrow" disabled>‹</button><button id="today" data-i18n="today">今天</button><button id="next" aria-label="下一周" class="arrow" disabled>›</button>
+        <button id="prev" aria-label="Previous week" class="arrow" disabled>‹</button><button id="today" data-i18n="today">Today</button><button id="next" aria-label="Next week" class="arrow" disabled>›</button>
       </div></div>
-      <div id="week" aria-label="选择日期"></div>
+      <div id="week" aria-label="Choose a date"></div>
       <div id="dayHead"></div>
       <div id="items"></div>
 
       <div class="controls">
-        <p class="ct" data-i18n="demoTitle">试一试：晚回家了怎么办？</p>
-        <p class="cs" data-i18n="scenario">现在 13:00，18:00 收工。选图后你外出，AI 写图注、整理问题；回家先休息，再定稿。换一个到家时间，波可只重排还没开始的事。</p>
+        <p class="ct" data-i18n="demoTitle">Try it: what if you're home late?</p>
+        <p class="cs" data-i18n="scenario">It's 13:00, you finish at 18:00. After picking pieces you're out while your AI drafts captions and organises questions; home, rest, then final review. Change the home time — Poko only moves what hasn't started.</p>
         <div class="preset-row">
-          <span class="lab" data-i18n="homeLabel">到家时间</span>
+          <span class="lab" data-i18n="homeLabel">Home at</span>
           <button class="preset" data-home="930" aria-pressed="true">15:30</button>
           <button class="preset" data-home="960" aria-pressed="false">16:00</button>
           <button class="preset" data-home="990" aria-pressed="false">16:30</button>
         </div>
         <div class="sliders">
           <div class="ctl">
-            <label for="home"><span data-i18n="homeSlider">到家</span> <span class="value" id="home-value">15:30</span></label>
+            <label for="home"><span data-i18n="homeSlider">Home</span> <span class="value" id="home-value">15:30</span></label>
             <input type="range" id="home" min="930" max="1020" step="15" value="930">
           </div>
           <div class="ctl">
-            <label for="rest"><span data-i18n="restLabel">回家后休息</span> <span class="value" id="rest-value"></span></label>
+            <label for="rest"><span data-i18n="restLabel">Rest after home</span> <span class="value" id="rest-value"></span></label>
             <input type="range" id="rest" min="0" max="60" step="5" value="30">
           </div>
           <div class="ctl">
-            <label for="review"><span data-i18n="reviewLabel">定稿需要</span> <span class="value" id="review-value"></span></label>
+            <label for="review"><span data-i18n="reviewLabel">Final review</span> <span class="value" id="review-value"></span></label>
             <input type="range" id="review" min="5" max="60" step="5" value="20">
           </div>
           <div class="ctl">
-            <label for="deadline" data-i18n="deadlineLabel">定稿截止</label>
+            <label for="deadline" data-i18n="deadlineLabel">Review deadline</label>
             <input type="time" id="deadline" value="17:00" step="900">
           </div>
         </div>
         <div class="alert ok" id="alert" role="status"></div>
         <ul class="handoffs" id="handoffs"></ul>
         <div class="demo-actions">
-          <button class="btn" id="copy-md" data-i18n="copyMd">复制 Markdown 日程</button>
-          <button class="btn secondary" id="copy-prompt" data-i18n="copyPrompt">复制一段话发给你的 AI</button>
+          <button class="btn" id="copy-md" data-i18n="copyMd">Copy as Markdown</button>
+          <button class="btn secondary" id="copy-prompt" data-i18n="copyPrompt">Copy a prompt for your AI</button>
           <span class="copied" id="copied" hidden></span>
         </div>
       </div>
     </section>
   </div>
 
+  <section class="preview" aria-labelledby="previewTitle">
+    <h2 id="previewTitle" data-i18n="previewTitle">Preview</h2>
+    <p class="pcap" data-i18n="previewCaption">The demo in English — switch the language above and this preview follows.</p>
+    <img id="previewImg" src="docs/screenshot-en.png" alt="Otterly Daily Lite demo in English" loading="lazy">
+  </section>
+
   <section class="library" id="library" aria-labelledby="reviewTitle">
-    <div class="library-head"><h2 id="reviewTitle"><span id="folderMark"></span><span data-i18n="tabReview">项目评审</span></h2><button id="expand"><span data-i18n="allProjects">全部项目</span> <span aria-hidden="true">↗</span></button></div>
+    <div class="library-head"><h2 id="reviewTitle"><span id="folderMark"></span><span data-i18n="tabReview">Projects</span></h2><button id="expand"><span data-i18n="allProjects">All projects</span> <span aria-hidden="true">↗</span></button></div>
     <div class="project-grid" id="cards"></div>
   </section>
 
   <section class="fullcard">
     <div>
-      <h2 data-i18n="fullTitle">想每天都用，还带到 Mac 和手机上？</h2>
-      <p data-i18n="fullBody">这个免费演示和完整版用的是同一套界面——付费买的是功能：多日日程、项目评审、清单和笔记保存下来，还有拓麻歌子风 Mac 桌宠浮窗和 iPhone 主屏幕小组件。Lite 用一个下午证明方法，完整版负责让它一直看得见。</p>
+      <h2 data-i18n="fullTitle">Want this every day, on your Mac and phone?</h2>
+      <p data-i18n="fullBody">This free demo uses the same interface as the full version — what you pay for is functionality: multi-day plans, project reviews, checklists and notes that persist, a Tamagotchi-style Mac desktop-pet float, and an iPhone home-screen widget. Lite proves the method for one afternoon; the full version is the part that stays visible.</p>
       <ul class="limits">
-        <li data-i18n="limit1">需要能运行本地脚本的 AI 客户端和 Python 3.9+；不含 AI 服务费用。</li>
-        <li data-i18n="limit2">桌宠需要 macOS 13+ 与 Apple 命令行工具，本地编译签名；暂无公证安装包。</li>
-        <li data-i18n="limit3">iPhone 小组件用 Scriptable；可选 iCloud 导出需同一 Apple 账户、同一时区。真机与跨设备同步测试仍在补齐，手机同步请按测试版看待。</li>
-        <li data-i18n="limit4">电脑端勾选和笔记留在浏览器里，不跨设备回写。</li>
+        <li data-i18n="limit1">Needs your own AI client that can run local scripts, plus Python 3.9+. No AI service is included.</li>
+        <li data-i18n="limit2">Desktop pet: macOS 13+ with Apple command-line tools, built and signed locally; no notarised installer yet.</li>
+        <li data-i18n="limit3">iPhone widget uses Scriptable; optional iCloud export needs the same Apple account and timezone. Real-device and cross-device sync testing is still being completed, so treat phone sync as beta.</li>
+        <li data-i18n="limit4">Checklists and notes stay in your browser on the computer; they do not write back across devices.</li>
       </ul>
-      <a class="soon" href="https://capafy.ai/zh/agent/otterly-daily-%E6%B3%A2%E5%8F%AF%E6%97%A5%E7%A8%8B-ai-%E6%8E%92%E7%A8%8B-mac-%E6%A1%8C%E5%AE%A0%E4%B8%8E-iphone-%E5%B0%8F%E7%BB%84%E4%BB%B6/9997871162/open" target="_blank" rel="noopener" data-i18n="comingSoon">完整版在 Capafy · US$6.99 一次性买断 ↗</a>
+      <a class="soon" href="https://capafy.ai/zh/agent/otterly-daily-%E6%B3%A2%E5%8F%AF%E6%97%A5%E7%A8%8B-ai-%E6%8E%92%E7%A8%8B-mac-%E6%A1%8C%E5%AE%A0%E4%B8%8E-iphone-%E5%B0%8F%E7%BB%84%E4%BB%B6/9997871162/open" target="_blank" rel="noopener" data-i18n="comingSoon">Full version on Capafy · US$6.99 one-time ↗</a>
     </div>
     <div>
       <img class="poko" src="assets/Poko.png" alt="Poko">
-      <div class="price">US$6.99<small data-i18n="priceNote">一次性买断，无订阅</small></div>
+      <div class="price">US$6.99<small data-i18n="priceNote">one-time, no subscription</small></div>
     </div>
   </section>
 
   <footer>
-    <div class="demo-note" data-i18n="footer">免费演示 · 全部在你的浏览器里运行，无账号、无追踪、不上传。演示数据为虚构。</div>
+    <div class="demo-note" data-i18n="footer">Free demo · runs entirely in your browser. No account, no tracking, nothing uploaded. Fictional demo data.</div>
     <div><a href="https://capafy.ai/zh/agent/otterly-daily-%E6%B3%A2%E5%8F%AF%E6%97%A5%E7%A8%8B-ai-%E6%8E%92%E7%A8%8B-mac-%E6%A1%8C%E5%AE%A0%E4%B8%8E-iphone-%E5%B0%8F%E7%BB%84%E4%BB%B6/9997871162/open" target="_blank" rel="noopener">Otterly Daily · Capafy ↗</a></div>
   </footer>
   <div id="notice" role="status"></div>
@@ -310,6 +322,14 @@ function pixel(key, empty) {
 
 var STRINGS = {
   zh: {
+    title: "波可的日程 · Otterly Daily Lite",
+    metaDesc: "把你和 AI 的一天排在同一张表上。60 秒零安装演示：双线日程保护休息，排不下的事明确标出。",
+    previewTitle: "预览",
+    previewCaption: "中文版演示——切换上方语言，这张预览图也会跟着换。",
+    previewAlt: "Otterly Daily Lite 中文版演示",
+    navLabel: "主导航", consoleLabel: "电子宠物波可", heartsLabel: "今天收集的爱心",
+    patLabel: "摸摸", feedLabel: "喂点心", napLabel: "晚安或叫醒", petLabel: "摸摸波可",
+    prevWeek: "上一周", nextWeek: "下一周", weekLabel: "选择日期",
     brand: "波可的日程", tabSchedule: "我的日程", tabReview: "项目评审",
     localTime: "本地时间", today: "今天",
     tagline: "你的 AI，也该有一张日程表。",
@@ -377,6 +397,14 @@ var STRINGS = {
     }
   },
   en: {
+    title: "Otterly Daily Lite · Your AI has a schedule too",
+    metaDesc: "Plan your day and your AI's day on one table. 60-second zero-install demo: dual-lane scheduling that protects rest and flags whatever cannot fit.",
+    previewTitle: "Preview",
+    previewCaption: "The demo in English — switch the language above and this preview follows.",
+    previewAlt: "Otterly Daily Lite demo in English",
+    navLabel: "Main", consoleLabel: "Poko, the desktop pet", heartsLabel: "Hearts collected today",
+    patLabel: "Pat", feedLabel: "Feed a snack", napLabel: "Sleep or wake", petLabel: "Pat Poko",
+    prevWeek: "Previous week", nextWeek: "Next week", weekLabel: "Choose a date",
     brand: "Otterly Daily", tabSchedule: "My Schedule", tabReview: "Projects",
     localTime: "Local time", today: "Today",
     tagline: "Your AI has a schedule too.",
@@ -444,14 +472,170 @@ var STRINGS = {
         "Show one table with both lanes interleaved by time, what each handoff must include, my added-work minutes and the AI's planned minutes separately. " +
         "If something cannot fit, flag it and offer options instead of silently squeezing rest or moving the deadline. Planning only — don't claim anything is done.";
     }
+  },
+  ja: {
+    title: "ポコの日程表 · Otterly Daily Lite",
+    metaDesc: "あなたとAIの一日を同じ表に。60秒・インストール不要のデモ：休息を守る2レーンの予定表で、入らないものははっきり表示します。",
+    previewTitle: "プレビュー",
+    previewCaption: "日本語版デモ——上の言語を切り替えると、このプレビューも変わります。",
+    previewAlt: "Otterly Daily Lite 日本語版デモ",
+    navLabel: "メインナビゲーション", consoleLabel: "デスクトップペットのポコ", heartsLabel: "今日集めたハート",
+    patLabel: "なでる", feedLabel: "おやつをあげる", napLabel: "おやすみ／起こす", petLabel: "ポコをなでる",
+    prevWeek: "前の週", nextWeek: "次の週", weekLabel: "日付を選ぶ",
+    brand: "ポコの日程表", tabSchedule: "私の予定", tabReview: "プロジェクト",
+    localTime: "現地時間", today: "今日",
+    tagline: "あなたのAIにも、予定表を。",
+    sub: "あなたとAIの一日を同じ表に。休息は守られ、引き継ぎは明確に、入らないものははっきり表示——こっそり詰め込むことはしません。下の帰宅時間を動かして、ポコの組み直しを見てください。",
+    bubbleOk: "今日も一緒にがんばろう！",
+    bubbleLate: "少し遅れても大丈夫。休息はそのまま。",
+    bubbleOver: "入らないよ。決めてほしいな。",
+    bubblePat: "えへへ、くすぐったい。", bubbleFeed: "おやつおいしい。がんばる！",
+    bubbleNap: "おやすみ……また明日。", bubbleWake: "起きたよ！今日もがんばろう！",
+    allProjects: "すべてのプロジェクト",
+    demoTitle: "試してみて：帰宅が遅れたら？",
+    scenario: "今は13:00、18:00に終了。作品を選んだら外出中、AIがキャプションを下書きし質問を整理します。帰宅後は休息してから最終確認。帰宅時間を変えると、ポコはまだ始まっていないものだけを動かします。",
+    homeLabel: "帰宅時間", homeSlider: "帰宅", restLabel: "帰宅後の休息",
+    reviewLabel: "最終確認", deadlineLabel: "確認の締切",
+    copyMd: "Markdownをコピー", copyPrompt: "AIへのプロンプトをコピー", copied: "コピーしました！",
+    fullTitle: "毎日、Macとスマホでも使いたい？",
+    fullBody: "この無料デモは完全版と同じ画面です——有料なのは機能です：複数日の予定、プロジェクトレビュー、保存されるチェックリストとメモ、たまごっち風のMacデスクトップペット、iPhoneホーム画面ウィジェット。Liteは午後のひとときで方法を示し、完全版はずっと見える場所に置きます。",
+    limit1: "ローカルスクリプトを実行できるAIクライアントとPython 3.9+が必要です。AIサービスは含まれません。",
+    limit2: "デスクトップペットはmacOS 13+とAppleコマンドラインツールが必要で、ローカルでビルド・署名します。公証済みインストーラーはまだありません。",
+    limit3: "iPhoneウィジェットはScriptableを使います。任意のiCloud書き出しには同じAppleアカウントと同じタイムゾーンが必要です。実機・デバイス間同期のテストはまだ進行中なので、スマホ同期はベータとして扱ってください。",
+    limit4: "チェックリストとメモはパソコンのブラウザ内に残り、デバイス間では書き戻されません。",
+    comingSoon: "完全版はCapafyで · US$6.99 買い切り ↗",
+    priceNote: "買い切り、サブスクなし",
+    footer: "無料デモ · すべてブラウザ内で動作。アカウントなし、追跡なし、アップロードなし。デモデータは架空です。",
+    min: "分", dateTitle: "12月17日", dateDow: "木曜日",
+    week: ["月", "火", "水", "今日", "金", "土", "日"],
+    summary: function (n, m) { return n + "件 · " + m + "分"; },
+    todayPlan: "今日の予定",
+    aiNote: function (m) { return "AI · 2件 · " + m + "分 · あなたの時間には含みません"; },
+    tags: { proj: "プロジェクト", list: "リスト ›", cal: "予定", plan: "計画中", over: "入らない" },
+    tasks: {
+      pick:    { title: "春のアルバム · 作品を3つ選ぶ", desc: "3つの番号と要望を1つ渡す", tags: ["proj", "list"] },
+      outing:  { title: "外出", desc: "", tags: ["cal"] },
+      captions:{ title: "AI · 春のアルバム", desc: "キャプション2案を下書き · 3組、未確認項目を表示" },
+      faq:     { title: "AI · ワークショップ", desc: "申込の質問を整理 · 1ページのFAQ下書き" },
+      rest:    { title: "帰宅して休息", desc: "", tags: ["cal"] },
+      review:  { title: "春のアルバム · キャプション確定", desc: "作品ごとに1案選ぶ、または修正を書く", tags: ["proj", "list"] }
+    },
+    who: { human: "本人", ai: "AI", fixed: "固定", rest: "休息" },
+    handoffs: [
+      "あなた → AI：13:15までに作品番号3つと要望1つ。",
+      "AI → あなた：未確認項目を表示したキャプション下書きとFAQ下書き。予定した時間は納品ではありません——実際の下書きを確認してください。",
+      "あなた：休息を終えたあと、締切前に最終決定。"
+    ],
+    cards: [
+      { cls: "mint",   title: "春のアルバム", detail: "作品を3つ選ぶ", note: "あなたが15分選んで、AIがキャプションを書き、戻って確定します。" },
+      { cls: "peach",  title: "ワークショップ", detail: "申込の質問を整理", note: "外出中にAIが整理し、あなたは1ページだけ読みます。" },
+      { cls: "butter", title: "Liteでできること", detail: "今日一日を2レーンで", note: "1日の計画、遅い帰宅の組み直し、引き継ぎリスト、インストールできるSkill。" },
+      { cls: "lilac",  title: "完全版で増えるもの", detail: "画面ではなく機能", note: "複数日の保存、プロジェクトレビュー、Macペット、iPhoneウィジェット。" }
+    ],
+    fits: function (slack) { return "締切まで" + slack + "分の余裕があります。休息は動かしていません。"; },
+    overflow: function (end, deadline) {
+      return "入りません：休息を完全に守ると、最終確認は" + end + "に終わり、" + deadline +
+        "の締切を過ぎます。何も短くして隠していません。" +
+        "選択肢：締切を" + end + "に延ばす、確認を短くする、下書きを1案減らす——決めるのはあなたです。";
+    },
+    mdTitle: "## 今日の午後——あなた + AI",
+    mdTotals: function (h, a) { return "あなたの追加作業：" + h + "分 · AIの計画作業：" + a + "分"; },
+    prompt: function (home, rest, review, deadline) {
+      return "今日の午後を、私とAIの2レーンで計画してください。今は13:00、18:00に終わります。" +
+        "まず15分で作品を3つ選び、その後" + home + "まで外出します。" +
+        "AIは13:30に選んだ作品を受け取って開始できます：45分でキャプションを下書きし、次に25分でワークショップの申込質問を整理します。" +
+        "帰宅後は" + rest + "分の休息が必要です——守ってください、短くしないでください。" +
+        "休息のあと、最終キャプションを選ぶのに" + review + "分必要で、" + deadline + "までに終えます。" +
+        "両レーンを時間順に並べた表1つで、各引き継ぎに必要なもの、私の追加作業の分数とAIの計画分数を分けて示してください。" +
+        "入らないものがあれば、休息をこっそり削ったり締切を動かしたりせず、表示して選択肢をください。計画のみで、何かが完了したとは言わないでください。";
+    }
+  },
+  ko: {
+    title: "포코의 일정 · Otterly Daily Lite",
+    metaDesc: "당신과 AI의 하루를 한 표에 담아요. 60초 설치 없는 데모: 휴식을 지키는 두 레인 일정표로, 들어가지 않는 일은 확실히 표시해요.",
+    previewTitle: "미리보기",
+    previewCaption: "한국어 데모——위에서 언어를 바꾸면 이 미리보기도 함께 바뀌어요.",
+    previewAlt: "Otterly Daily Lite 한국어 데모",
+    navLabel: "메인 메뉴", consoleLabel: "데스크톱 펫 포코", heartsLabel: "오늘 모은 하트",
+    patLabel: "쓰다듬기", feedLabel: "간식 주기", napLabel: "잠자기/깨우기", petLabel: "포코 쓰다듬기",
+    prevWeek: "지난주", nextWeek: "다음 주", weekLabel: "날짜 선택",
+    brand: "포코의 일정", tabSchedule: "내 일정", tabReview: "프로젝트",
+    localTime: "현지 시간", today: "오늘",
+    tagline: "당신의 AI에게도 일정표가 필요해요.",
+    sub: "당신과 AI의 하루를 한 표에 담아요. 휴식은 지켜지고, 인수인계는 분명하게, 들어가지 않는 일은 확실히 표시돼요——몰래 끼워 넣지 않아요. 아래 귀가 시간을 움직여 포코가 어떻게 다시 짜는지 보세요.",
+    bubbleOk: "오늘도 같이 힘내요!",
+    bubbleLate: "조금 늦어도 괜찮아요. 휴식은 그대로예요.",
+    bubbleOver: "안 들어가요. 결정해 주세요.",
+    bubblePat: "헤헤, 간지러워요.", bubbleFeed: "간식 맛있어요. 다시 힘낼게요!",
+    bubbleNap: "잘 자요…… 내일 봐요.", bubbleWake: "일어났어요! 오늘도 힘내요!",
+    allProjects: "모든 프로젝트",
+    demoTitle: "직접 해보기: 늦게 귀가하면?",
+    scenario: "지금은 13:00, 18:00에 끝나요. 작품을 고른 뒤 외출하는 동안 AI가 캡션을 쓰고 질문을 정리해요. 귀가 후에는 쉬고 나서 최종 확인해요. 귀가 시간을 바꾸면 포코는 아직 시작하지 않은 일만 옮겨요.",
+    homeLabel: "귀가 시간", homeSlider: "귀가", restLabel: "귀가 후 휴식",
+    reviewLabel: "최종 확인", deadlineLabel: "확인 마감",
+    copyMd: "Markdown 복사", copyPrompt: "AI에게 보낼 프롬프트 복사", copied: "복사했어요!",
+    fullTitle: "매일 Mac과 휴대폰에서도 쓰고 싶다면?",
+    fullBody: "이 무료 데모는 정식판과 같은 화면을 써요——유료인 것은 기능이에요: 여러 날 일정, 프로젝트 리뷰, 저장되는 체크리스트와 메모, 다마고치 스타일 Mac 데스크톱 펫, iPhone 홈 화면 위젯. Lite는 한나절로 방법을 보여주고, 정식판은 계속 보이게 해줘요.",
+    limit1: "로컬 스크립트를 실행할 수 있는 AI 클라이언트와 Python 3.9+가 필요해요. AI 서비스는 포함되지 않아요.",
+    limit2: "데스크톱 펫은 macOS 13+와 Apple 명령줄 도구가 필요하고 로컬에서 빌드·서명해요. 공증된 설치 프로그램은 아직 없어요.",
+    limit3: "iPhone 위젯은 Scriptable을 써요. 선택적 iCloud 내보내기는 같은 Apple 계정과 같은 시간대가 필요해요. 실기기·기기 간 동기화 테스트가 아직 진행 중이니 휴대폰 동기화는 베타로 봐 주세요.",
+    limit4: "체크리스트와 메모는 컴퓨터 브라우저에 남고 기기 간에 되돌려 쓰이지 않아요.",
+    comingSoon: "정식판은 Capafy에서 · US$6.99 일회성 구매 ↗",
+    priceNote: "일회성 구매, 구독 없음",
+    footer: "무료 데모 · 전부 브라우저에서 실행돼요. 계정 없음, 추적 없음, 업로드 없음. 데모 데이터는 가상이에요.",
+    min: "분", dateTitle: "12월 17일", dateDow: "목요일",
+    week: ["월", "화", "수", "오늘", "금", "토", "일"],
+    summary: function (n, m) { return n + "개 · " + m + "분"; },
+    todayPlan: "오늘의 일정",
+    aiNote: function (m) { return "AI · 2개 · " + m + "분 · 내 시간에 포함되지 않아요"; },
+    tags: { proj: "프로젝트", list: "목록 ›", cal: "일정", plan: "계획 중", over: "안 들어가요" },
+    tasks: {
+      pick:    { title: "봄 앨범 · 작품 세 개 고르기", desc: "번호 세 개와 요구사항 하나 전달", tags: ["proj", "list"] },
+      outing:  { title: "외출", desc: "", tags: ["cal"] },
+      captions:{ title: "AI · 봄 앨범", desc: "캡션 두 가지 안 작성 · 세 세트, 미확인 항목 표시" },
+      faq:     { title: "AI · 워크숍", desc: "신청 질문 정리 · 한 페이지 FAQ 초안" },
+      rest:    { title: "귀가 후 휴식", desc: "", tags: ["cal"] },
+      review:  { title: "봄 앨범 · 캡션 확정", desc: "작품마다 하나 고르거나 수정 의견 적기", tags: ["proj", "list"] }
+    },
+    who: { human: "본인", ai: "AI", fixed: "고정", rest: "휴식" },
+    handoffs: [
+      "당신 → AI: 13:15까지 작품 번호 세 개와 요구사항 하나.",
+      "AI → 당신: 미확인 항목이 표시된 캡션 초안과 FAQ 초안. 계획된 시간은 납품이 아니에요——실제 초안을 확인하세요.",
+      "당신: 휴식을 마친 뒤 마감 전에 최종 결정."
+    ],
+    cards: [
+      { cls: "mint",   title: "봄 앨범", detail: "작품 세 개 고르기", note: "15분간 고르고, AI가 캡션을 쓰고, 돌아와서 확정해요." },
+      { cls: "peach",  title: "워크숍", detail: "신청 질문 정리", note: "외출 중에 AI가 정리하고, 당신은 한 페이지만 읽어요." },
+      { cls: "butter", title: "Lite가 하는 일", detail: "오늘 하루를 두 레인으로", note: "하루 계획, 늦은 귀가 재조정, 인수인계 목록, 설치 가능한 Skill." },
+      { cls: "lilac",  title: "정식판에서 늘어나는 것", detail: "화면이 아닌 기능", note: "여러 날 저장, 프로젝트 리뷰, Mac 펫, iPhone 위젯." }
+    ],
+    fits: function (slack) { return "마감까지 " + slack + "분 여유가 있어요. 휴식은 그대로예요."; },
+    overflow: function (end, deadline) {
+      return "안 들어가요: 휴식을 온전히 지키면 최종 확인이 " + end + "에 끝나 " + deadline +
+        " 마감을 넘겨요. 아무것도 줄여서 숨기지 않았어요. " +
+        "선택지: 마감을 " + end + "로 미루기, 확인 줄이기, 초안 하나 줄이기——결정은 당신 몫이에요.";
+    },
+    mdTitle: "## 오늘 오후——당신 + AI",
+    mdTotals: function (h, a) { return "당신의 추가 작업: " + h + "분 · AI 계획 작업: " + a + "분"; },
+    prompt: function (home, rest, review, deadline) {
+      return "오늘 오후를 저와 AI의 두 레인으로 계획해 주세요. 지금은 13:00, 18:00에 끝나요. " +
+        "먼저 15분 동안 작품 세 개를 고르고, 그다음 " + home + "까지 외출해요. " +
+        "AI는 13:30에 고른 작품을 받으면 시작할 수 있어요: 45분 캡션 작성, 이어서 25분 워크숍 신청 질문 정리. " +
+        "귀가 후에는 " + rest + "분 휴식이 필요해요——지켜 주세요, 줄이지 마세요. " +
+        "쉰 뒤에는 최종 캡션을 고르는 데 " + review + "분이 필요하고 " + deadline + "까지 끝내야 해요. " +
+        "두 레인을 시간순으로 섞은 표 하나로, 각 인수인계에 필요한 것, 제 추가 작업 시간과 AI 계획 시간을 따로 보여 주세요. " +
+        "들어가지 않는 일이 있으면 휴식을 몰래 줄이거나 마감을 옮기지 말고 표시하고 선택지를 주세요. 계획만 하고, 무엇이든 완료됐다고 말하지 마세요.";
+    }
   }
 };
 
-var lang = "zh";
+var lang = "en";
+var HTML_LANG = { en: "en", zh: "zh-CN", ja: "ja", ko: "ko" };
 var els = {};
 ["home", "rest", "review", "deadline", "home-value", "rest-value", "review-value",
  "alert", "items", "handoffs", "copy-md", "copy-prompt", "copied",
- "lang-en", "lang-zh", "clock", "week", "dayHead", "date", "speech",
+ "lang-en", "lang-zh", "lang-ja", "lang-ko", "clock", "week", "dayHead", "date", "speech",
+ "previewImg", "mainNav", "affection", "prev", "next",
  "console", "reaction", "pet", "cards", "today", "navHome", "navReviews"
 ].forEach(function (id) { els[id] = document.getElementById(id); });
 
@@ -497,13 +681,32 @@ function buildPlan() {
 function render() {
   var s = STRINGS[lang];
   var plan = buildPlan();
-  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  document.documentElement.lang = HTML_LANG[lang];
+  document.title = s.title;
+  var meta = document.querySelector('meta[name="description"]');
+  if (meta) meta.setAttribute("content", s.metaDesc);
+  els.previewImg.src = "docs/screenshot-" + lang + ".png";
+  els.previewImg.alt = s.previewAlt;
+  els.mainNav.setAttribute("aria-label", s.navLabel);
+  els.console.setAttribute("aria-label", s.consoleLabel);
+  els.affection.setAttribute("aria-label", s.heartsLabel);
+  els.pet.setAttribute("aria-label", s.petLabel);
+  els.prev.setAttribute("aria-label", s.prevWeek);
+  els.next.setAttribute("aria-label", s.nextWeek);
+  els.week.setAttribute("aria-label", s.weekLabel);
+  document.querySelectorAll(".actions button").forEach(function (btn) {
+    var a = btn.getAttribute("data-action");
+    var label = a === "pat" ? s.patLabel : a === "feed" ? s.feedLabel : s.napLabel;
+    btn.setAttribute("aria-label", label);
+    btn.setAttribute("title", label);
+  });
   document.querySelectorAll("[data-i18n]").forEach(function (node) {
     var key = node.getAttribute("data-i18n");
     if (typeof s[key] === "string") node.textContent = s[key];
   });
-  els["lang-en"].setAttribute("aria-pressed", lang === "en" ? "true" : "false");
-  els["lang-zh"].setAttribute("aria-pressed", lang === "zh" ? "true" : "false");
+  ["en", "zh", "ja", "ko"].forEach(function (code) {
+    els["lang-" + code].setAttribute("aria-pressed", lang === code ? "true" : "false");
+  });
   document.querySelectorAll(".preset").forEach(function (btn) {
     btn.setAttribute("aria-pressed",
       Number(btn.getAttribute("data-home")) === plan.home ? "true" : "false");
@@ -699,8 +902,9 @@ els.today.addEventListener("click", function () {
   els.review.value = 20; els.deadline.value = "17:00";
   render();
 });
-els["lang-en"].addEventListener("click", function () { lang = "en"; render(); });
-els["lang-zh"].addEventListener("click", function () { lang = "zh"; render(); });
+["en", "zh", "ja", "ko"].forEach(function (code) {
+  els["lang-" + code].addEventListener("click", function () { lang = code; render(); });
+});
 
 function setNav(which) {
   els.navHome.setAttribute("aria-pressed", which === "home" ? "true" : "false");
