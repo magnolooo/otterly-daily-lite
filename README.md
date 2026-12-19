@@ -137,3 +137,5 @@ see [ASSETS.md](ASSETS.md).
 
 MIT, see [LICENSE](LICENSE). Character/artwork terms in
 [ASSETS.md](ASSETS.md).
+
+🦦 Sister project: [Otterly Health Lite](https://github.com/magnolooo/otterly-health-lite) — an otter body diary: HRV state, sleep score, mood calendar, period countdown.
